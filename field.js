@@ -31,9 +31,7 @@
   let copyResult;
   let queued = false;
 
-  const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
-  const prefix = Array.from({ length: 3 }, () => letters[Math.floor(Math.random() * letters.length)]).join('');
-  const participantCode = prefix + '-' + String(Math.floor(Math.random() * 1000)).padStart(3, '0');
+  const participantCode = window.getFindarParticipantCode();
   const messageBase = whatsappLinks[0].href;
   codeElement.textContent = participantCode;
   copyResult = null;

@@ -1,15 +1,18 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-finish="editorial">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Практическая оценка сварщиков FINDAR. Четыре этапа от задания до разбора результата, схемы соединений и примеры работ.">
   <title>Маршрут сварщика — FINDAR</title>
   <link rel="stylesheet" href="field.css">
+  <script src="findar-participant-code.js" defer></script>
   <script src="field-copy.js" defer></script>
   <script src="field.js" defer></script>
+  <link rel="stylesheet" href="findar-polish.css">
 </head>
 <body>
+  <div class="finish-progress" aria-hidden="true"></div>
   <a href="#main" class="skip" data-i18n="skip">К содержанию</a>
   <header class="masthead">
     <div class="shell masthead-inner">
@@ -30,6 +33,7 @@
 
   <main id="main">
     <section class="cover shell" aria-labelledby="cover-title">
+      <div class="finish-depth" aria-hidden="true"></div>
       <div class="cover-text">
         <p class="overline" data-i18n="introLabel">Практическая оценка сварщиков</p>
         <h1 id="cover-title"><span data-i18n="heroLine">Как проходит</span> <em data-i18n="heroEmphasis">испытание</em></h1>
