@@ -1,0 +1,108 @@
+/* Keep glass on navigation and controls, with an opaque fallback. */
+:root {
+  --finish-sm: 7px;
+  --finish-md: 13px;
+  --finish-lg: 20px;
+  --finish-glass-ink: #f3f7fb;
+  --finish-solid: #162132;
+  --finish-glass: rgb(22 33 50 / .92);
+  --finish-edge: rgb(214 232 255 / .24);
+  --finish-accent: #efc65c;
+  --finish-drift: 16px;
+}
+:root[data-finish="editorial"] {
+  --finish-glass-ink: #22241f;
+  --finish-solid: #f3f0e7;
+  --finish-glass: rgb(243 240 231 / .93);
+  --finish-edge: rgb(37 39 32 / .18);
+  --finish-accent: #a74734;
+  --finish-drift: -14px;
+}
+:root[data-finish="archive"] {
+  --finish-solid: #182023;
+  --finish-glass: rgb(24 32 35 / .93);
+  --finish-accent: #a0e3d8;
+}
+:root[data-finish="blueprint"] { --finish-accent: #9ebff4; }
+:root[data-finish="drawing"] { --finish-accent: #6a8ecb; --finish-drift: -14px; }
+:root :is(.btn, .button, .lang-switch button, .locales button, .study-controls button, .proof-switch button, button[data-filter], .mode-filter button, button[data-view], .code-box button, .mobile-bottom-wa) {
+  border-radius: var(--finish-sm);
+}
+:root :is(.lang-switch, .logo-card, .code-box, .visitor-code, .drawing-sheet, .task-figure, .sample-dialog) {
+  border-radius: var(--finish-md);
+}
+:root :is(.card, .process-card, .mini-card, .step, .specimen-stage, .instrument, .cover-image, .hero-photo, .hero-figure, .cover-plate, .blueprint, .work-frame, .material-card, .sample, .image-board, .drawing-layout, .viewer, .evidence-photo, dialog) {
+  border-radius: var(--finish-lg);
+}
+:root :is(.material-card, .sample, .image-board, .instrument, .blueprint, .drawing-layout) { overflow: clip; }
+:root :is(.site-header .lang-switch, .masthead, .inspection .lang-switch, .drawing .lang-switch) {
+  color: var(--finish-glass-ink);
+  background-color: var(--finish-solid);
+  border-color: var(--finish-edge);
+}
+:root[data-finish="editorial"] .site-header .lang-switch {
+  --finish-solid: #212126;
+  --finish-glass: rgb(33 33 38 / .92);
+}
+:root[data-finish="archive"] .site-header,
+:root[data-finish="blueprint"] .header { background-color: var(--finish-solid); }
+
+@supports (backdrop-filter: blur(8px)) {
+  :root :is(.site-header .lang-switch, .masthead),
+  :root[data-finish="archive"] .site-header,
+  :root[data-finish="blueprint"] .header {
+    background-color: var(--finish-glass);
+    backdrop-filter: blur(10px);
+  }
+}
+:root [id="visitorCode"],
+:root [id="visitor-code"],
+:root [id="participant-code"] { font-variant-numeric: tabular-nums; letter-spacing: .09em; }
+
+.hero, .cover { position: relative; }
+.finish-depth { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.finish-depth::before {
+  content: "";
+  position: absolute;
+  inset: -32px 0;
+  background-image: linear-gradient(90deg, transparent 0 65%, color-mix(in srgb, var(--finish-accent) 12%, transparent)), repeating-linear-gradient(0deg, transparent 0 25px, color-mix(in srgb, var(--finish-accent) 11%, transparent) 25px 26px);
+  mask-image: linear-gradient(90deg, transparent 35%, #000 100%);
+}
+.finish-progress { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    :root :is(main section:not(.hero):not(.cover) h2, main .stage h3) {
+      animation: findar-scroll-caption auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 95%;
+    }
+    :root :is(main .position-item img, main .study-follow figure, main .evidence-photo, main .sample-caption, main .material-card .material-copy) {
+      animation: findar-scroll-detail auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 75%;
+    }
+    .finish-depth::before {
+      animation: findar-depth-drift auto linear both;
+      animation-timeline: view(block);
+      animation-range: cover 0% cover 100%;
+    }
+    .finish-progress {
+      display: block;
+      position: fixed;
+      z-index: 60;
+      inset: 0 0 auto;
+      height: 2px;
+      background: var(--finish-accent);
+      pointer-events: none;
+      transform-origin: left;
+      animation: findar-scroll-progress auto linear both;
+      animation-timeline: scroll(root block);
+    }
+    @media (max-width: 640px) { :root { --finish-drift: 7px; } }
+  }
+}
+@keyframes findar-depth-drift { from { translate: 0 calc(-1 * var(--finish-drift)); } to { translate: 0 var(--finish-drift); } }
+@keyframes findar-scroll-caption { from { opacity: .74; translate: 0 15px; } to { opacity: 1; translate: 0 0; } }
+@keyframes findar-scroll-detail { from { opacity: .84; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes findar-scroll-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }

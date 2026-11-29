@@ -43,18 +43,7 @@ function writePreference(storage, key, value) {
   catch { /* The current page remains usable without storage. */ }
 }
 
-function createCode() {
-  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
-  const letters = Array.from({ length: 3 }, () => alphabet[Math.floor(Math.random() * alphabet.length)]);
-  const number = String(Math.floor(Math.random() * 900) + 100);
-  return letters.join('') + '-' + number;
-}
-
-let code = readPreference('sessionStorage', 'findarArchiveCode');
-if (!code || !/^[A-Z]{3}-\d{3}$/.test(code)) {
-  code = createCode();
-  writePreference('sessionStorage', 'findarArchiveCode', code);
-}
+const code = window.getFindarParticipantCode();
 
 let language = 'ru';
 let activeFilter = 'all';
