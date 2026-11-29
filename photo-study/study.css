@@ -86,7 +86,7 @@
 .inspection .study-hero h1 {max-width:8ch}
 .image-board {min-width:0;border:1px solid var(--studio-line)}
 .image-stage {position:relative;aspect-ratio:520/310;overflow:hidden;background:#454a43}
-.image-stage img {display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.045)}
+.image-stage img {display:block;width:100%;height:100%;object-fit:cover;transform:none}
 .target {
   --x:70%; --y:56%;
   position:absolute;left:var(--x);top:var(--y);
@@ -112,12 +112,13 @@
 .findings p {margin:0;color:#e0e4d9;line-height:1.45;font-size:.95rem}
 .inspection .study-follow {background:#dde1d3;color:#212c23}
 @media(max-width:850px) {
-  .inspection-layout {grid-template-columns:1fr}
+  .inspection-layout {grid-template-columns:minmax(0,1fr)}
   .inspection .study-hero h1 {max-width:none}
 }
 @media(max-width:620px) {
   .inspection .study-hero {padding-top:93px}
-  .findings {min-height:140px}
+  .findings {min-height:0;padding:14px clamp(10px, 4vw, 20px)}
+  .study-controls button {min-width:0;padding-inline:5px;overflow-wrap:anywhere}
 }
 
 /* Keep the annotation registered to the photographed point during a close-up. */
