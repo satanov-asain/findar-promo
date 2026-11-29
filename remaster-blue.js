@@ -117,8 +117,7 @@ let state = stateFromUrl();
 let renderedSheet = '135-bw';
 let imageRevision = 0;
 let pendingImage = null;
-const code = readPreference('findarBlueCode', 'sessionStorage') || ('FND-' + Math.floor(100000 + Math.random() * 900000));
-savePreference('findarBlueCode', code, 'sessionStorage');
+const code = window.getFindarParticipantCode();
 
 document.querySelectorAll('[data-copy], [data-aria]').forEach(element => {
   const key = element.dataset.copy || element.dataset.aria;

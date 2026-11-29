@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-finish="blueprint">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,10 +7,13 @@
   <meta name="description" content="Карта практического испытания сварщика FINDAR. Выберите метод и соединение, изучите схему и обсудите участие.">
   <title>FINDAR — Карта испытания</title>
   <link rel="stylesheet" href="remaster-blue.css">
+  <script src="findar-participant-code.js" defer></script>
   <script src="remaster-blue.js" defer></script>
   <noscript><style>.languages, .controls, .view-switch { display: none; }</style></noscript>
+  <link rel="stylesheet" href="findar-polish.css">
 </head>
 <body>
+  <div class="finish-progress" aria-hidden="true"></div>
   <a class="skip" href="#main" data-copy="skip">К содержанию</a>
   <header class="header">
     <div class="wrap header-inner">
@@ -33,6 +36,7 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
+      <div class="finish-depth" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><span class="signal"></span><span data-copy="heroKicker">Практическая оценка сварщиков · Казахстан</span></p>
