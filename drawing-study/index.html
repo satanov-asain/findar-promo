@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="study.css">
   <script defer src="study.js"></script>
   <link rel="stylesheet" href="../findar-polish.css">
+  <link rel="stylesheet" href="../findar-drafting.css">
 </head>
 <body class="study-page drawing">
   <div class="finish-progress" aria-hidden="true"></div>
@@ -27,7 +28,7 @@
           </div>
         </div><div class="drawing-heading"><div><p class="study-type">Учебный пример</p><h1>От чертежа к посту</h1><p class="study-intro">Соберите задание сварщику из трёх обозначений.</p></div><div class="hero-actions"><a class="btn primary wa-link hero-wa" href="#participate">Записаться через WhatsApp</a><a class="btn secondary" href="#testing">Посмотреть условия</a></div></div>
   <div class="drawing-layout"><figure class="drawing-paper">
-    <div class="drawing-illustration">
+    <div class="drawing-illustration draft-frame draft-grid"><span class="draft-frame-line" aria-hidden="true"></span>
       <img src="../assets/welding-position-bw-pf.png" width="700" height="468" alt="" fetchpriority="high" data-plate="BW">
       <img src="../assets/welding-position-fw-pf.png" width="700" height="468" alt="" data-plate="FW" hidden>
     </div>
@@ -40,6 +41,7 @@
       <li><button type="button" data-key="joint" aria-pressed="false" aria-controls="task-detail">BW</button><span>Соединение</span></li>
       <li><button type="button" data-key="PF" aria-pressed="false" aria-controls="task-detail">PF</button><span>Положение</span></li>
     </ol>
+    <div class="draft-sheet"><b>MAG · 135</b><span>BW / FW · PF</span></div>
     <div class="task-detail" id="task-detail" aria-live="polite">
        <p data-word="135">MAG со сплошной проволокой</p>
        <p data-word="BW" hidden>Пластины сходятся кромками.</p>
