@@ -358,3 +358,23 @@ dialog::backdrop { background: #11160fc9; }
   .cover-image img { transform: none; }
   .primary:hover, .sample-link:hover img, .sample-link:focus-visible img, .sample-link:hover .expand { transform: none; }
 }
+
+.cover {
+  background-image: radial-gradient(ellipse at 25% 40%, #fcf8ef, #f3f0e7 62%, #ede7da);
+}
+.cover-image, .work-frame-media, .sample-photo {
+  background-image: linear-gradient(145deg, #eae2d5, #b7ac9b 55%, #807966);
+}
+.cover-image, .sample-photo { padding: clamp(4px, .6vw, 8px); }
+.work-frame-media img {
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+}
+.sample[data-kind="diagram"] .sample-photo {
+  background-image: radial-gradient(ellipse at 48% 42%, #fffdf7, #e9e2d4);
+}
+.sample[data-kind="diagram"] img { background: transparent; mix-blend-mode: multiply; }
+.participate {
+  background-image: radial-gradient(ellipse at 22% 32%, #44493a, #33372d 60%, #282c24);
+}
