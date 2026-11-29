@@ -121,27 +121,25 @@ a:focus-visible, button:focus-visible { outline: 3px solid #488ff3; outline-offs
 .lang-switch .active { font-weight: bold; }
 
 @media (min-width: 621px) {
-  :root {
-    --desktop-dock-edge: 0px;
-    --desktop-logo-base-width: 168px;
-    --desktop-dock-width: 252px;
+  html { scroll-padding-top: 90px; }
+  .site-header, .site-header.is-compact {
+    inset-inline: max(5vw, calc((100vw - 1320px) / 2));
+    align-items: center;
   }
-
-  html { scroll-padding-top: 190px; }
-  .site-header { left: max(5vw, calc((100vw - 1320px) / 2)); right: max(5vw, calc((100vw - 1320px) / 2)); }
-  .logo-card { width: var(--desktop-logo-base-width); height: 60px; }
-  .hero-wa.is-docked-desktop { top: 128px; }
+  .site-header.is-compact .logo-card { transform: none; }
+  .hero-wa.is-docked-desktop {
+    inset: auto max(5vw, calc((100vw - 1320px) / 2)) 20px auto;
+    width: auto;
+    max-width: 44vw;
+    min-height: 44px;
+    padding: 10px 16px;
+  }
 }
 
-@media (min-width: 621px) and (max-width: 1000px) {
-  :root { --desktop-dock-width: 221.76px; }
-  .hero-wa.is-docked-desktop { top: 113px; }
-}
 
 @media (max-width: 620px) {
   .site-header, .site-header.is-compact { border-radius: 0; }
   .logo-card, .site-header.is-compact .logo-card, .lang-switch, .lang-switch button { border-radius: 0; }
-  .logo-card, .site-header.is-compact .logo-card { width: min(38vw, 148px); }
   .lang-switch button { padding: 8px; }
   .hero .eyebrow { margin-top: 0; }
   .hero .lead { margin-top: 0; }
@@ -321,7 +319,7 @@ section.testing .positions h3 {text-align:left}
   .press-cover .cover-copy {padding:20px 0 24px}
   .press-cover h1 {font-size:clamp(3.5rem,11vw,6rem);max-width:12ch}
   .cover-image {height:clamp(220px,55vw,380px)}
-  .hero.press-cover {padding:84px 0 25px}
+  .hero.press-cover {padding:clamp(81px, 13vw, 105px) 0 25px}
   .chapter-inline {max-height:370px;object-fit:cover}
   @supports(animation-timeline:view()) {
     @media(prefers-reduced-motion:no-preference) {
@@ -332,3 +330,28 @@ section.testing .positions h3 {text-align:left}
 }
 .testing,.participate,.program {background:#f3eee5}
 .testing .process-text strong {font-family:Georgia,serif;color:#942b21;font-weight:500}
+
+/* Let the source image set the badge height at every scroll position. */
+.site-header .logo-card, .site-header.is-compact .logo-card {
+  flex: 0 1 clamp(120px, 18vw, 164px);
+  min-width: 0;
+  width: auto;
+  height: auto;
+  padding: 0;
+  overflow: hidden;
+}
+.site-header .logo-card img, .site-header.is-compact .logo-card img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+.site-header .lang-switch { flex: 0 0 auto; }
+@media (max-width: 620px) {
+  .site-header, .site-header.is-compact {
+    gap: 10px;
+    padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+  }
+  .site-header .logo-card, .site-header.is-compact .logo-card { flex-basis: clamp(110px, 34vw, 135px); }
+  .site-header .lang-switch button { min-width: 28px; padding-inline: 7px; }
+  main :is(h1, h2, h3) { overflow-wrap: anywhere; }
+}

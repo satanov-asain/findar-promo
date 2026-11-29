@@ -119,10 +119,14 @@
 .task-detail p:not([hidden]) {animation:plate-in .22s ease both}
 .drawing .study-follow {background:#1c3e74;color:#fff}
 @media(max-width:760px) {
-  .drawing-layout {grid-template-columns:1fr}
+  .drawing-layout {grid-template-columns:minmax(0,1fr)}
   .drawing-paper {border-right:0;border-bottom:1px solid var(--studio-line)}
   .drawing .study-hero {padding-top:92px}
-  .drawing-heading {gap:1px}
+  .drawing-heading {gap:16px;margin-bottom:22px}
+  .drawing-heading > div {min-width:0;max-width:100%}
+}
+@media(max-width:360px) {
+  .drawing .study-hero h1 {font-size:2.4rem}
 }
 @media(prefers-reduced-motion:reduce) {
   .drawing .drawing-illustration img:not([hidden]),.drawing .task-detail p:not([hidden]) {animation:none}
