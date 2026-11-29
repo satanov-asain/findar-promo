@@ -11,6 +11,8 @@
   <script src="field.js" defer></script>
   <link rel="stylesheet" href="findar-polish.css">
   <link rel="stylesheet" href="findar-drafting.css">
+  <link rel="stylesheet" href="scroll-scenes.css">
+  <script type="module" src="scroll-scenes.js"></script>
 </head>
 <body>
   <div class="finish-progress" aria-hidden="true"></div>
@@ -77,45 +79,45 @@
               <figcaption><span id="frame-caption" data-i18n="briefPicture">Схема стыкового соединения</span><b id="frame-number">01 / 04</b></figcaption>
             </figure>
           </div>
-          <div class="route-steps">
-            <article class="stage" id="brief" data-stage="0" data-caption="briefPicture">
+          <div class="route-steps" data-scroll-route>
+            <article class="stage" data-scroll-scene="stage" id="brief" data-stage="0" data-caption="briefPicture">
               <p class="stage-index" aria-hidden="true">01</p>
               <h3 data-i18n="briefTitle">Прочитать задание</h3>
               <p data-i18n="briefBody">Разберите чертёж и уточните, какое соединение нужно выполнить. BW — стыковое, FW — угловой шов, PF — положение снизу вверх.</p>
-              <figure class="stage-media"><img src="assets/welding-position-bw-pf.png" width="1302" height="868" alt="" loading="lazy" data-alt="briefPicture"><figcaption data-i18n="briefPicture">Схема стыкового соединения</figcaption></figure>
+              <figure class="stage-media" data-scroll-scene="stagePhoto"><img src="assets/welding-position-bw-pf.png" width="1302" height="868" alt="" loading="lazy" data-alt="briefPicture"><figcaption data-i18n="briefPicture">Схема стыкового соединения</figcaption></figure>
               <dl class="stage-notes">
                 <div><dt data-i18n="person">Участник</dt><dd data-i18n="briefPerson">Находит на чертеже тип соединения и его положение.</dd></div>
                 <div><dt data-i18n="assessor">Специалист</dt><dd data-i18n="briefAssessor">Уточняет условия и убеждается, что задание понято.</dd></div>
               </dl>
               <a class="stage-link" href="#archive" data-route-filter="diagram"><span data-i18n="seeDiagrams">Смотреть схемы</span><span aria-hidden="true">↘</span></a>
             </article>
-            <article class="stage" id="welding" data-stage="1" data-caption="heroCaption">
+            <article class="stage" data-scroll-scene="stage" id="welding" data-stage="1" data-caption="heroCaption">
               <p class="stage-index" aria-hidden="true">02</p>
               <h3 data-i18n="weldingTitle">Выполнить шов</h3>
               <p data-i18n="weldingBody">Задание определяет способ сварки. В примерах FINDAR показаны 135 со сплошной проволокой и 136 с порошковой проволокой.</p>
-              <figure class="stage-media stage-worker"><img src="assets/hero-welding.jpg" width="1400" height="860" alt="" loading="lazy" data-alt="heroAlt"><figcaption data-i18n="heroCaption">Сварочный пост · иллюстрация</figcaption></figure>
+              <figure class="stage-media stage-worker" data-scroll-scene="stagePhoto"><img src="assets/hero-welding.jpg" width="1400" height="860" alt="" loading="lazy" data-alt="heroAlt"><figcaption data-i18n="heroCaption">Сварочный пост · иллюстрация</figcaption></figure>
               <dl class="stage-notes">
                 <div><dt data-i18n="person">Участник</dt><dd data-i18n="weldingPerson">Выполняет соединение в заданном положении.</dd></div>
                 <div><dt data-i18n="assessor">Специалист</dt><dd data-i18n="weldingAssessor">Наблюдает за техникой и соблюдением задания.</dd></div>
               </dl>
               <a class="stage-link" href="#archive" data-route-filter="surface"><span data-i18n="seeSurfaces">Смотреть поверхность швов</span><span aria-hidden="true">↘</span></a>
             </article>
-            <article class="stage" id="inspection" data-stage="2" data-caption="weldPicture">
+            <article class="stage" data-scroll-scene="stage" id="inspection" data-stage="2" data-caption="weldPicture">
               <p class="stage-index" aria-hidden="true">03</p>
               <h3 data-i18n="inspectionTitle">Проверить соединение</h3>
               <p data-i18n="inspectionBody">У готового шва осматривают поверхность. Ультразвуковой контроль применяют там, где он предусмотрен заданием и подходит соединению.</p>
-              <figure class="stage-media"><img src="assets/work-2.jpg" width="520" height="310" alt="" loading="lazy" data-alt="weldPicture"><figcaption data-i18n="weldPicture">Пример поверхности углового шва</figcaption></figure>
+              <figure class="stage-media" data-scroll-scene="stagePhoto"><img src="assets/work-2.jpg" width="520" height="310" alt="" loading="lazy" data-alt="weldPicture"><figcaption data-i18n="weldPicture">Пример поверхности углового шва</figcaption></figure>
               <dl class="stage-notes">
                 <div><dt data-i18n="person">Участник</dt><dd data-i18n="inspectionPerson">Передаёт образец на оценку.</dd></div>
                 <div><dt data-i18n="assessor">Специалист</dt><dd data-i18n="inspectionAssessor">Сопоставляет наблюдения с условиями задания.</dd></div>
               </dl>
               <a class="stage-link" href="#archive" data-route-filter="surface"><span data-i18n="seeSurfaces">Смотреть поверхность швов</span><span aria-hidden="true">↘</span></a>
             </article>
-            <article class="stage" id="feedback" data-stage="3" data-caption="sectionPicture">
+            <article class="stage" data-scroll-scene="stage" id="feedback" data-stage="3" data-caption="sectionPicture">
               <p class="stage-index" aria-hidden="true">04</p>
               <h3 data-i18n="feedbackTitle">Разобрать работу</h3>
               <p data-i18n="feedbackBody">Обсудите, что удалось и какие участки или приёмы стоит отработать. Примеры в архиве помогают понять, о чём может идти речь на разборе.</p>
-              <figure class="stage-media"><img src="assets/work-5.jpg" width="520" height="310" alt="" loading="lazy" data-alt="sectionPicture"><figcaption data-i18n="sectionPicture">Макрошлиф отдельного образца</figcaption></figure>
+              <figure class="stage-media" data-scroll-scene="stagePhoto"><img src="assets/work-5.jpg" width="520" height="310" alt="" loading="lazy" data-alt="sectionPicture"><figcaption data-i18n="sectionPicture">Макрошлиф отдельного образца</figcaption></figure>
               <dl class="stage-notes">
                 <div><dt data-i18n="person">Участник</dt><dd data-i18n="feedbackPerson">Задаёт вопросы о своей работе.</dd></div>
                 <div><dt data-i18n="assessor">Специалист</dt><dd data-i18n="feedbackAssessor">Объясняет наблюдения и подсказывает, что тренировать дальше.</dd></div>
@@ -144,37 +146,37 @@
       <div class="archive-grid">
         <article class="sample" data-kind="diagram">
           <a href="assets/welding-position-bw-pf.png" class="sample-link">
-            <div class="sample-photo draft-frame"><span class="draft-frame-line" aria-hidden="true"></span><img src="assets/welding-position-bw-pf.png" width="1302" height="868" loading="lazy" alt=""></div>
+            <div class="sample-photo draft-frame" data-scroll-scene="image"><span class="draft-frame-line" aria-hidden="true"></span><img src="assets/welding-position-bw-pf.png" width="1302" height="868" loading="lazy" alt=""></div>
             <div class="sample-caption"><span class="sample-type" data-i18n="diagramSingle">Схема</span><h3>BW PF</h3><p data-i18n="bwCaption">Стыковое соединение, сварка снизу вверх.</p><span class="expand" aria-hidden="true">↗</span></div>
           </a>
         </article>
         <article class="sample" data-kind="diagram">
           <a href="assets/welding-position-fw-pf.png" class="sample-link">
-            <div class="sample-photo draft-frame"><span class="draft-frame-line" aria-hidden="true"></span><img src="assets/welding-position-fw-pf.png" width="1292" height="868" loading="lazy" alt=""></div>
+            <div class="sample-photo draft-frame" data-scroll-scene="image"><span class="draft-frame-line" aria-hidden="true"></span><img src="assets/welding-position-fw-pf.png" width="1292" height="868" loading="lazy" alt=""></div>
             <div class="sample-caption"><span class="sample-type" data-i18n="diagramSingle">Схема</span><h3>FW PF</h3><p data-i18n="fwCaption">Угловой шов, сварка снизу вверх.</p><span class="expand" aria-hidden="true">↗</span></div>
           </a>
         </article>
         <article class="sample" data-kind="surface">
           <a href="assets/work-2.jpg" class="sample-link">
-            <div class="sample-photo draft-frame"><span class="draft-frame-line" aria-hidden="true"></span><img src="assets/work-2.jpg" width="520" height="310" loading="lazy" alt=""></div>
+            <div class="sample-photo draft-frame" data-scroll-scene="image"><span class="draft-frame-line" aria-hidden="true"></span><img src="assets/work-2.jpg" width="520" height="310" loading="lazy" alt=""></div>
             <div class="sample-caption"><span class="sample-type" data-i18n="surface">Поверхность</span><h3 data-i18n="cornerTitle">Шов в углу</h3><p data-i18n="cornerCaption">Общий вид и переход к поверхности металла.</p><span class="expand" aria-hidden="true">↗</span></div>
           </a>
         </article>
         <article class="sample" data-kind="surface">
           <a href="assets/work-3.jpg" class="sample-link">
-            <div class="sample-photo draft-frame"><span class="draft-frame-line" aria-hidden="true"></span><img src="assets/work-3.jpg" width="520" height="310" loading="lazy" alt=""></div>
+            <div class="sample-photo draft-frame" data-scroll-scene="image"><span class="draft-frame-line" aria-hidden="true"></span><img src="assets/work-3.jpg" width="520" height="310" loading="lazy" alt=""></div>
             <div class="sample-caption"><span class="sample-type" data-i18n="surface">Поверхность</span><h3 data-i18n="beadTitle">Валик крупным планом</h3><p data-i18n="beadCaption">Пример фактуры поверхности шва.</p><span class="expand" aria-hidden="true">↗</span></div>
           </a>
         </article>
         <article class="sample" data-kind="surface">
           <a href="assets/work-4.jpg" class="sample-link">
-            <div class="sample-photo draft-frame"><span class="draft-frame-line" aria-hidden="true"></span><img src="assets/work-4.jpg" width="520" height="310" loading="lazy" alt=""></div>
+            <div class="sample-photo draft-frame" data-scroll-scene="image"><span class="draft-frame-line" aria-hidden="true"></span><img src="assets/work-4.jpg" width="520" height="310" loading="lazy" alt=""></div>
             <div class="sample-caption"><span class="sample-type" data-i18n="surface">Поверхность</span><h3 data-i18n="lengthTitle">Вдоль соединения</h3><p data-i18n="lengthCaption">Профиль шва по длине видимого участка.</p><span class="expand" aria-hidden="true">↗</span></div>
           </a>
         </article>
         <article class="sample" data-kind="section">
           <a href="assets/work-5.jpg" class="sample-link">
-            <div class="sample-photo draft-frame"><span class="draft-frame-line" aria-hidden="true"></span><img src="assets/work-5.jpg" width="520" height="310" loading="lazy" alt=""></div>
+            <div class="sample-photo draft-frame" data-scroll-scene="image"><span class="draft-frame-line" aria-hidden="true"></span><img src="assets/work-5.jpg" width="520" height="310" loading="lazy" alt=""></div>
             <div class="sample-caption"><span class="sample-type" data-i18n="section">Сечение</span><h3 data-i18n="crossTitle">Макрошлиф</h3><p data-i18n="sectionPicture">Макрошлиф отдельного образца</p><span class="expand" aria-hidden="true">↗</span></div>
           </a>
         </article>
