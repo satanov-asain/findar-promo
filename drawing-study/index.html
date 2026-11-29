@@ -15,20 +15,25 @@
   <link rel="stylesheet" href="../findar-drafting.css">
   <link rel="stylesheet" href="../scroll-scenes.css">
   <script type="module" src="../scroll-scenes.js"></script>
+  <link rel="stylesheet" href="../site-header.css">
 </head>
 <body class="study-page drawing">
   <div class="finish-progress" aria-hidden="true"></div>
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header-inner">
+      <div class="logo-card"><img src="../assets/findar-logo.png" width="982" height="368" alt="FINDAR"></div>
+      <div class="lang-switch" aria-label="Выбор языка">
+        <button type="button" data-lang="kk">KZ</button>
+        <button type="button" data-lang="ru" class="active">RU</button>
+        <button type="button" data-lang="fi">FI</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
   <main class="page">
     <section class="hero study-hero">
-      <div class="finish-depth" aria-hidden="true"></div><div class="container hero-inner"><div class="site-header" id="siteHeader">
-          <div class="logo-card"><img src="../assets/findar-logo.png" width="982" height="368" alt="FINDAR"></div>
-          <div class="lang-switch" aria-label="Выбор языка">
-            <button type="button" data-lang="kk">KZ</button>
-            <button type="button" data-lang="ru" class="active">RU</button>
-            <button type="button" data-lang="fi">FI</button>
-            <button type="button" data-lang="en">EN</button>
-          </div>
-        </div><div class="drawing-heading"><div><p class="study-type">Учебный пример</p><h1>От чертежа к посту</h1><p class="study-intro">Соберите задание сварщику из трёх обозначений.</p></div><div class="hero-actions"><a class="btn primary wa-link hero-wa" href="#participate">Записаться через WhatsApp</a><a class="btn secondary" href="#testing">Посмотреть условия</a></div></div>
+      <div class="finish-depth" aria-hidden="true"></div><div class="container hero-inner">
+        <div class="drawing-heading"><div><p class="study-type">Учебный пример</p><h1>От чертежа к посту</h1><p class="study-intro">Соберите задание сварщику из трёх обозначений.</p></div><div class="hero-actions"><a class="btn primary wa-link hero-wa" href="#participate">Записаться через WhatsApp</a><a class="btn secondary" href="#testing">Посмотреть условия</a></div></div>
   <div class="drawing-layout" data-scroll-scene="drafting"><figure class="drawing-paper">
     <div class="drawing-illustration draft-frame draft-grid"><span class="draft-frame-line" aria-hidden="true"></span>
       <img src="../assets/welding-position-bw-pf.png" width="700" height="468" alt="" fetchpriority="high" data-plate="BW">

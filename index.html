@@ -14,21 +14,25 @@
   <link rel="stylesheet" href="findar-drafting.css">
   <link rel="stylesheet" href="scroll-scenes.css">
   <script type="module" src="scroll-scenes.js"></script>
+  <link rel="stylesheet" href="site-header.css">
 </head>
 <body>
   <div class="finish-progress" aria-hidden="true"></div>
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header-inner">
+      <div class="logo-card"><img src="assets/findar-logo.png" width="982" height="368" alt="FINDAR"></div>
+      <div class="lang-switch" aria-label="Выбор языка">
+        <button type="button" data-lang="kk">KZ</button>
+        <button type="button" data-lang="ru" class="active">RU</button>
+        <button type="button" data-lang="fi">FI</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
   <main class="page">
 <section class="hero press-cover">
-      <div class="finish-depth" aria-hidden="true"></div><div class="container hero-inner">        <div class="site-header" id="siteHeader">
-          <div class="logo-card"><img src="assets/findar-logo.png" width="982" height="368" alt="FINDAR"></div>
-          <div class="lang-switch" aria-label="Выбор языка">
-            <button type="button" data-lang="kk">KZ</button>
-            <button type="button" data-lang="ru" class="active">RU</button>
-            <button type="button" data-lang="fi">FI</button>
-            <button type="button" data-lang="en">EN</button>
-          </div>
-        </div>
-          <div class="poster"><div class="cover-copy"><p class="kicker">Из мастерской</p><h1>За сварочной маской</h1><p class="intro">Как проходит практическое испытание сварщика в FINDAR, от задания до разбора шва.</p><div class="hero-actions"><a class="btn primary hero-wa wa-link" href="#participate">Записаться через WhatsApp</a><a class="btn secondary" href="#about">Ход испытания</a></div></div><div class="cover-image draft-frame"><span class="draft-frame-line" aria-hidden="true"></span><img src="assets/hero-welding.jpg" alt="" fetchpriority="high"></div></div>
+      <div class="finish-depth" aria-hidden="true"></div><div class="container hero-inner">
+        <div class="poster"><div class="cover-copy"><p class="kicker">Из мастерской</p><h1>За сварочной маской</h1><p class="intro">Как проходит практическое испытание сварщика в FINDAR, от задания до разбора шва.</p><div class="hero-actions"><a class="btn primary hero-wa wa-link" href="#participate">Записаться через WhatsApp</a><a class="btn secondary" href="#about">Ход испытания</a></div></div><div class="cover-image draft-frame"><span class="draft-frame-line" aria-hidden="true"></span><img src="assets/hero-welding.jpg" alt="" fetchpriority="high"></div></div>
           </div></section>
 <section class="report" id="about"><div class="container"><h2>Ход испытания</h2><div class="report-grid"><div class="frames draft-frame" aria-hidden="true"><span class="draft-frame-line" aria-hidden="true"></span><img class="frame" src="assets/welding-position-fw-pf.png" alt="" loading="lazy"><img class="frame" src="assets/hero-welding.jpg" alt="" loading="lazy"><img class="frame" src="assets/work-3.jpg" alt="" loading="lazy"></div><div><article class="chapter" data-scroll-scene="chapter" id="chapter-1"><img class="chapter-inline" src="assets/welding-position-fw-pf.png" alt="" loading="lazy"><span class="folio">01 / 03</span><h3>Задание</h3><p>Сварщик знакомится с заданием, типом соединения и положением сварки.</p></article><article class="chapter" data-scroll-scene="chapter" id="chapter-2"><img class="chapter-inline" src="assets/hero-welding.jpg" alt="" loading="lazy"><span class="folio">02 / 03</span><h3>Сварка</h3><p>На посту участник выполняет соединение. Специалист наблюдает за техникой и стабильностью движения горелки.</p></article><article class="chapter" data-scroll-scene="chapter" id="chapter-3"><img class="chapter-inline" src="assets/work-3.jpg" alt="" loading="lazy"><span class="folio">03 / 03</span><h3>Разбор шва</h3><p>Готовый образец осматривают. Участнику показывают результат и объясняют, над чем поработать.</p></article></div></div></div></section>
     <section class="section-dark testing" id="testing">
