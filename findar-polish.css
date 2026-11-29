@@ -111,11 +111,11 @@
   --participant-top: #29528f;
   --participant-bottom: #102c5b;
   --participant-edge: #4c6fa6;
-  --participant-digits: #ffcf46;
 }
 
 /* Participant card and the controls that surround the signup flow. */
 :root [data-participant-card] {
+  --participant-digits: var(--yellow);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
