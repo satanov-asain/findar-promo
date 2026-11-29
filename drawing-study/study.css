@@ -82,6 +82,7 @@
   display:flex;align-items:end;justify-content:space-between;
   flex-wrap:wrap;gap:14px 45px;margin:0 0 30px
 }
+.drawing .hero-wa-slot {visibility:hidden;max-width:100%;flex:none}
 .drawing .study-type {color:#345b9d}
 .drawing .study-hero h1 {max-width:19ch}
 .drawing .study-hero .study-intro {max-width:47ch}

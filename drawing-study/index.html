@@ -365,9 +365,15 @@
         return rect.top < window.innerHeight - 24 && rect.bottom > 0;
       }
 
+      // Keep the drawing heading's action row in place when its button floats.
+      const desktopDockSlot = document.createElement('span');
+      desktopDockSlot.className = 'hero-wa-slot';
+      desktopDockSlot.setAttribute('aria-hidden', 'true');
+
       function setDesktopDockState(shouldDock, isMobile) {
         if (!heroWa) return;
         if (isMobile) {
+          desktopDockSlot.remove();
           desktopDocked = false;
           heroWa.classList.remove('is-docked-desktop');
           heroWa.style.transition = '';
@@ -378,6 +384,13 @@
 
         const first = heroWa.getBoundingClientRect();
         const secondaryFirst = heroSecondary ? heroSecondary.getBoundingClientRect() : null;
+        if (shouldDock) {
+          desktopDockSlot.style.inlineSize = `${first.width}px`;
+          desktopDockSlot.style.blockSize = `${first.height}px`;
+          heroWa.before(desktopDockSlot);
+        } else {
+          desktopDockSlot.remove();
+        }
         heroWa.classList.toggle('is-docked-desktop', shouldDock);
         const last = heroWa.getBoundingClientRect();
         const secondaryLast = heroSecondary ? heroSecondary.getBoundingClientRect() : null;
