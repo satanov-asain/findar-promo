@@ -63,7 +63,7 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
   gap: 28px;
 }
 .brand { display: flex; width: fit-content; align-items: center; }
-.brand img { width: 129px; height: auto; }
+.brand img { display: block; width: 136px; height: auto; border-radius: 6px; }
 .nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); }
 .nav a, .footer a {
   padding-block: 11px;
@@ -519,7 +519,7 @@ legend { padding: 0; margin-bottom: 9px; font-weight: 700; }
   html { scroll-padding-top: 119px; }
   .wrap { width: calc(100% - 32px); }
   .header-inner { min-height: 94px; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 6px 0 0; }
-  .brand img { width: 105px; }
+  .brand img { width: clamp(112px, 30vw, 128px); }
   .languages button { min-width: 37px; min-height: 38px; }
   .nav { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; gap: 8px; border-top: 1px solid #304960; }
   .nav a { font-size: 14px; padding-block: 10px; }
@@ -539,7 +539,7 @@ legend { padding: 0; margin-bottom: 9px; font-weight: 700; }
   .task-grid, .faq-grid, .evidence, .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .controls { gap: 16px; }
   .sheet-details div { padding: 10px 8px; }
-  .sheet-details dd { font-size: 14px; }
+  .sheet-details dd { font-size: 14px; overflow-wrap: anywhere; }
   .task-image { aspect-ratio: 1.55; }
   .steps { grid-template-columns: 1fr; gap: 0; padding-left: 10px; margin-bottom: 29px; }
   .steps li { padding: 0 0 22px 15px; border-top: 0; border-left: 2px solid #adbfce; }
@@ -552,7 +552,7 @@ legend { padding: 0; margin-bottom: 9px; font-weight: 700; }
 }
 @media (max-width: 360px) {
   .wrap { width: calc(100% - 24px); }
-  .hero-strip span { font-size: 12px; }
+  .hero-strip span { font-size: 12px; overflow-wrap: anywhere; }
   h1 { font-size: 39px; }
 }
 @media (prefers-reduced-motion: reduce) {
