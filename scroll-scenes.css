@@ -1,0 +1,67 @@
+.findar-scan-beam,
+.findar-drafting-rule,
+.findar-loupe-leader {
+  position: absolute;
+  pointer-events: none;
+  color: var(--draft-ink, var(--finish-accent, currentColor));
+}
+.specimen-stage { overflow: hidden; }
+.specimen-stage figure { position: relative; }
+.findar-scan-beam {
+  z-index: 3;
+  inset-block: 7% 7%;
+  width: 1px;
+  opacity: 0;
+  background: currentColor;
+  box-shadow: 0 0 14px 5px currentColor;
+}
+.draft-loupe { position: relative; }
+.findar-loupe-leader {
+  z-index: 2;
+  inset: 0 auto auto 0;
+  width: min(56%, 220px);
+  height: 8px;
+  border-block-start: 1px solid currentColor;
+  border-inline-end: 1px solid currentColor;
+  transform-origin: left center;
+  opacity: .67;
+}
+.findar-drafting-rule {
+  z-index: 2;
+  inset: auto 10% 12%;
+  height: 9px;
+  border-inline: 1px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  opacity: .70;
+}
+[data-scroll-scene="drafting"] .task-figure > .draft-frame-line {
+  background-image: var(--draft-mesh);
+  background-size: var(--draft-mesh-size);
+  background-repeat: repeat;
+  opacity: .38;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .route-steps[data-scroll-route] { position: relative; }
+    .route-steps[data-scroll-route]::before {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      inset-block: 0;
+      inset-inline-start: -12px;
+      width: 1px;
+      pointer-events: none;
+      background: var(--draft-ink);
+      opacity: .64;
+      transform-origin: center top;
+      animation: findar-route-ink auto linear both;
+      animation-timeline: view();
+      animation-range: entry 10% exit 82%;
+    }
+    @media (max-width: 700px) {
+      .route-steps[data-scroll-route]::before { inset-inline-start: -7px; opacity: .42; }
+    }
+  }
+}
+@keyframes findar-route-ink { from { transform: scaleY(0); } to { transform: scaleY(1); } }

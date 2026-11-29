@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="findar-polish.css">
   <link rel="stylesheet" href="findar-drafting.css">
+  <link rel="stylesheet" href="scroll-scenes.css">
+  <script type="module" src="scroll-scenes.js"></script>
 </head>
 <body>
   <div class="finish-progress" aria-hidden="true"></div>
@@ -117,10 +119,10 @@
         <div class="positions draft-frame"><span class="draft-frame-line" aria-hidden="true"></span>
           <h3>Положения сварки</h3>
           <div class="positions-grid">
-            <div class="position-item"><svg viewBox="0 0 120 80"><path d="M18 48h70l12-30H30z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M50 20l-10 40" stroke="#ffc400" stroke-width="7"/></svg><b>BW PF</b><span>Нижнее положение стыкового соединения</span></div>
-            <div class="position-item"><svg viewBox="0 0 120 80"><path d="M30 58h62V16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M70 16v40" stroke="#ffc400" stroke-width="7"/></svg><b>FW PF</b><span>Нижнее положение углового соединения</span></div>
-            <div class="position-item"><svg viewBox="0 0 120 80"><path d="M16 44h88M25 32h70" stroke="currentColor" stroke-width="3"/><path d="M36 33l58 10" stroke="#ffc400" stroke-width="7"/></svg><b>BW PF bs</b><span>Стыковое соединение с подкладкой и зазором</span></div>
-            <div class="position-item"><svg viewBox="0 0 120 80"><path d="M30 58h62V16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M70 18v40" stroke="#ffc400" stroke-width="7"/></svg><b>FW PF ml</b><span>Угловое соединение, многослойная сварка</span></div>
+            <div class="position-item" data-scroll-scene="position"><svg viewBox="0 0 120 80"><path d="M18 48h70l12-30H30z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M50 20l-10 40" stroke="#ffc400" stroke-width="7"/></svg><b>BW PF</b><span>Нижнее положение стыкового соединения</span></div>
+            <div class="position-item" data-scroll-scene="position"><svg viewBox="0 0 120 80"><path d="M30 58h62V16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M70 16v40" stroke="#ffc400" stroke-width="7"/></svg><b>FW PF</b><span>Нижнее положение углового соединения</span></div>
+            <div class="position-item" data-scroll-scene="position"><svg viewBox="0 0 120 80"><path d="M16 44h88M25 32h70" stroke="currentColor" stroke-width="3"/><path d="M36 33l58 10" stroke="#ffc400" stroke-width="7"/></svg><b>BW PF bs</b><span>Стыковое соединение с подкладкой и зазором</span></div>
+            <div class="position-item" data-scroll-scene="position"><svg viewBox="0 0 120 80"><path d="M30 58h62V16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M70 18v40" stroke="#ffc400" stroke-width="7"/></svg><b>FW PF ml</b><span>Угловое соединение, многослойная сварка</span></div>
           </div>
         </div>
       </div>
@@ -160,10 +162,10 @@
         <div class="section-head"><div class="accent-line"></div><h2>Как принять участие</h2><p>Чтобы подать заявку, необходимо пройти короткий предварительный отбор.</p></div>
         <div class="participate-layout">
           <div class="steps">
-            <div class="step"><span>1</span><h3>Отправить заявку</h3><p>Нажмите на кнопку и отправьте сообщение в WhatsApp.</p></div>
-            <div class="step"><span>2</span><h3>Прикрепить резюме</h3><p>Укажите имя, город, опыт, методы сварки, материалы, толщины, чертежи и сертификаты.</p></div>
-            <div class="step"><span>3</span><h3>Пройти скрининг</h3><p>Короткое анкетирование или мини-собеседование для определения уровня подготовки.</p></div>
-            <div class="step"><span>4</span><h3>Получить подтверждение</h3><p>После скрининга участник получает информацию о формате, дате и группе.</p></div>
+            <div class="step" data-scroll-scene="step"><span>1</span><h3>Отправить заявку</h3><p>Нажмите на кнопку и отправьте сообщение в WhatsApp.</p></div>
+            <div class="step" data-scroll-scene="step"><span>2</span><h3>Прикрепить резюме</h3><p>Укажите имя, город, опыт, методы сварки, материалы, толщины, чертежи и сертификаты.</p></div>
+            <div class="step" data-scroll-scene="step"><span>3</span><h3>Пройти скрининг</h3><p>Короткое анкетирование или мини-собеседование для определения уровня подготовки.</p></div>
+            <div class="step" data-scroll-scene="step"><span>4</span><h3>Получить подтверждение</h3><p>После скрининга участник получает информацию о формате, дате и группе.</p></div>
           </div>
           <aside class="code-box">
             <h3>Код участника</h3>
