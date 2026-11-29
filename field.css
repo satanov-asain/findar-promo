@@ -50,8 +50,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   gap: 26px;
   align-items: center;
 }
-.wordmark { display: block; width: 114px; text-decoration: none; }
-.wordmark img { width: 100%; height: auto; }
+.wordmark { display: block; width: 128px; max-width: 100%; text-decoration: none; }
+.wordmark img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .primary-nav, .locales { display: flex; gap: clamp(8px, 1.5vw, 22px); align-items: center; }
 .primary-nav a {
   color: #3d4137;
@@ -315,7 +315,7 @@ dialog::backdrop { background: #11160fc9; }
 @media (max-width: 600px) {
   :root { --head: 93px; }
   .masthead-inner { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 49px 43px; gap: 0 12px; }
-  .masthead .wordmark { width: 96px; }
+  .masthead .wordmark { width: clamp(109px, 30vw, 124px); }
   .primary-nav { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; gap: 6px; border-top: 1px solid var(--rule); }
   .primary-nav a { padding-block: 11px 10px; font-size: .83rem; }
   .locales { grid-column: 2; grid-row: 1; }
