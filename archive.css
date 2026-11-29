@@ -58,7 +58,7 @@ button { cursor: pointer; }
   min-height: 4.35rem;
 }
 .brand { justify-self: start; }
-.brand img { width: 106px; height: 40px; object-fit: contain; }
+.brand img { width: 128px; height: auto; border-radius: 6px; }
 .brand span { display: none; }
 .main-nav { display: flex; gap: clamp(1rem, 3vw, 2.8rem); align-items: center; }
 .main-nav a, .subtle-link {
@@ -324,6 +324,7 @@ button { cursor: pointer; }
   .site-nav { grid-template-columns: minmax(0,1fr) auto; gap: .12rem 1rem; padding-top: .3rem; }
   .main-nav { grid-column: 1 / -1; grid-row: 2; gap: clamp(.7rem,4.5vw,1.8rem); justify-content: space-between; }
   .main-nav a { min-height: 2.64rem; font-size: .85rem; }
+  .brand img { width: clamp(112px, 30vw, 128px); }
   .language { grid-column: 2; grid-row: 1; }
   .hero, .section-intro, .apply { grid-template-columns: 1fr; }
   .hero { gap: 1.75rem; align-items: start; padding-block: 2.4rem 3.2rem; }
