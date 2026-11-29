@@ -12,6 +12,8 @@
   <noscript><style>.languages, .controls, .view-switch { display: none; }</style></noscript>
   <link rel="stylesheet" href="findar-polish.css">
   <link rel="stylesheet" href="findar-drafting.css">
+  <link rel="stylesheet" href="scroll-scenes.css">
+  <script type="module" src="scroll-scenes.js"></script>
 </head>
 <body>
   <div class="finish-progress" aria-hidden="true"></div>
@@ -117,7 +119,7 @@
             <input class="copy-fallback" id="share-fallback" type="text" readonly hidden data-aria="shareFallback" aria-label="Ссылка для копирования">
           </form>
 
-          <div class="task-sheet">
+          <div class="task-sheet" data-scroll-scene="drafting">
             <div class="sheet-header">
               <h3 data-task-code>135 · BW · PF</h3>
               <div class="view-switch" role="group" aria-label="Вид карты" data-aria="viewLabel">
@@ -161,7 +163,7 @@
           <li><span class="step-index">04</span><h3 data-copy="step4Title">Разобрать результат</h3><p data-copy="step4Text">Обсудите наблюдения специалиста и следующие шаги после проверки образца.</p></li>
         </ol>
         <div class="evidence">
-          <figure class="evidence-photo">
+          <figure class="evidence-photo" data-scroll-scene="image">
             <img src="assets/hero-welding.jpg" width="1400" height="860" alt="" loading="lazy" decoding="async">
             <figcaption data-copy="workshopCaption">Выполнение сварного соединения</figcaption>
           </figure>
