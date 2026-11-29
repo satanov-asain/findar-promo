@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="design.css" />
   <script defer src="motion.js"></script>
   <link rel="stylesheet" href="findar-polish.css">
+  <link rel="stylesheet" href="findar-drafting.css">
 </head>
 <body>
   <div class="finish-progress" aria-hidden="true"></div>
@@ -29,7 +30,7 @@
         <h1>Шов в разрезе</h1><p class="intro">Поверните модель и рассмотрите угловой шов. В мастерской FINDAR сварщики выполняют практическое задание и получают разбор результата.</p><div class="hero-actions"><a class="btn primary hero-wa wa-link" href="#participate">Записаться через WhatsApp</a><a class="btn secondary" href="#about">Смотреть образцы</a></div></div>
         <figure class="instrument">
         <figcaption><span>Тавровое соединение</span><b>FW</b></figcaption>
-        <div class="model-window"><img id="model-fallback" src="assets/work-5.jpg" alt=""><canvas id="joint" aria-hidden="true" hidden></canvas></div>
+        <div class="model-window draft-frame draft-grid"><span class="draft-frame-line" aria-hidden="true"></span><img id="model-fallback" src="assets/work-5.jpg" alt=""><canvas id="joint" aria-hidden="true" hidden></canvas></div>
         <label class="orbit" hidden><span>Повернуть модель</span><input id="orbit" type="range" min="-60" max="60" value="-28"><output for="orbit">−28°</output></label>
         </figure></div></div></section>
     <section class="proof" id="about">
@@ -41,7 +42,7 @@
             <button type="button" aria-pressed="false" id="select-section" aria-controls="weld-section" data-specimen="weld-section">Поперечное сечение</button>
           </div>
         </div>
-        <div class="specimen-stage">
+        <div class="specimen-stage draft-frame"><span class="draft-frame-line" aria-hidden="true"></span>
           <figure id="weld-surface" aria-labelledby="select-surface">
             <img src="assets/work-3.jpg" width="520" height="310" alt="" loading="lazy">
           </figure>

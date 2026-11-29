@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="study.css">
   <script defer src="study.js"></script>
   <link rel="stylesheet" href="../findar-polish.css">
+  <link rel="stylesheet" href="../findar-drafting.css">
 </head>
 <body class="study-page inspection">
   <div class="finish-progress" aria-hidden="true"></div>
@@ -28,7 +29,7 @@
         </div><div class="inspection-layout">
     <div class="cover-copy"><p class="study-type">Учебный пример</p><h1>Что видно по шву?</h1><p class="study-intro">Выберите участок на фотографии. Посмотрите, что специалист отмечает при осмотре образца.</p><div class="hero-actions"><a class="btn primary wa-link hero-wa" href="#participate">Записаться через WhatsApp</a><a class="btn secondary" href="#testing">Посмотреть условия</a></div></div>
     <div class="image-board">
-      <div class="image-stage"><img src="../assets/work-2.jpg" width="520" height="310" alt="" fetchpriority="high">
+      <div class="image-stage draft-frame"><span class="draft-frame-line" aria-hidden="true"></span><img src="../assets/work-2.jpg" width="520" height="310" alt="" fetchpriority="high">
         <span class="target" aria-hidden="true"></span>
       </div>
       <div class="study-controls" role="group">
@@ -36,11 +37,13 @@
         <button data-area="toe" type="button" aria-pressed="false" aria-controls="toe">Переход к металлу</button>
         <button data-area="end" type="button" aria-pressed="false" aria-controls="end">Конец шва</button>
       </div>
-      <div class="findings" aria-live="polite">
+      <div class="findings draft-loupe">
+        <div class="draft-loupe-sample" aria-hidden="true"><img src="../assets/work-2.jpg" width="520" height="310" alt=""></div>
+        <div class="draft-loupe-notes" aria-live="polite">
         <div id="surface"><h2>Профиль и рисунок поверхности</h2><p>На снимке виден рельеф валика. Ракурс и освещение влияют на то, как он выглядит.</p></div>
         <div id="toe" hidden><h2>Граница валика</h2><p>Здесь валик переходит в основной металл. При осмотре специалист прослеживает эту границу вдоль соединения.</p></div>
         <div id="end" hidden><h2>Чем заканчивается проход</h2><p>Край образца показывает, как заканчивается валик. В ходе испытания этот участок проверяют вместе с остальной длиной шва.</p></div>
-      </div>
+      </div></div>
     </div></div></div></section>
 <section class="study-follow"><div class="container study-follow-grid"><figure><img src="../assets/work-5.jpg" width="520" height="310" alt="" loading="lazy"><figcaption>Макрошлиф другого образца</figcaption></figure><div><h2>Фотография ведёт к вопросу. Что проверять дальше?</h2><p>На макрошлифе видно сечение другого образца. Для вывода по конкретному соединению нужны задание и результаты контроля этого соединения.</p></div></div></section>
     <section class="section-dark testing" id="testing">
