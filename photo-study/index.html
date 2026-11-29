@@ -13,6 +13,8 @@
   <script defer src="study.js"></script>
   <link rel="stylesheet" href="../findar-polish.css">
   <link rel="stylesheet" href="../findar-drafting.css">
+  <link rel="stylesheet" href="../scroll-scenes.css">
+  <script type="module" src="../scroll-scenes.js"></script>
 </head>
 <body class="study-page inspection">
   <div class="finish-progress" aria-hidden="true"></div>
@@ -37,7 +39,7 @@
         <button data-area="toe" type="button" aria-pressed="false" aria-controls="toe">Переход к металлу</button>
         <button data-area="end" type="button" aria-pressed="false" aria-controls="end">Конец шва</button>
       </div>
-      <div class="findings draft-loupe">
+      <div class="findings draft-loupe" data-scroll-scene="loupe">
         <div class="draft-loupe-sample" aria-hidden="true"><img src="../assets/work-2.jpg" width="520" height="310" alt=""></div>
         <div class="draft-loupe-notes" aria-live="polite">
         <div id="surface"><h2>Профиль и рисунок поверхности</h2><p>На снимке виден рельеф валика. Ракурс и освещение влияют на то, как он выглядит.</p></div>
@@ -45,7 +47,7 @@
         <div id="end" hidden><h2>Чем заканчивается проход</h2><p>Край образца показывает, как заканчивается валик. В ходе испытания этот участок проверяют вместе с остальной длиной шва.</p></div>
       </div></div>
     </div></div></div></section>
-<section class="study-follow"><div class="container study-follow-grid"><figure><img src="../assets/work-5.jpg" width="520" height="310" alt="" loading="lazy"><figcaption>Макрошлиф другого образца</figcaption></figure><div><h2>Фотография ведёт к вопросу. Что проверять дальше?</h2><p>На макрошлифе видно сечение другого образца. Для вывода по конкретному соединению нужны задание и результаты контроля этого соединения.</p></div></div></section>
+<section class="study-follow" data-scroll-scene="image"><div class="container study-follow-grid"><figure><img src="../assets/work-5.jpg" width="520" height="310" alt="" loading="lazy"><figcaption>Макрошлиф другого образца</figcaption></figure><div><h2>Фотография ведёт к вопросу. Что проверять дальше?</h2><p>На макрошлифе видно сечение другого образца. Для вывода по конкретному соединению нужны задание и результаты контроля этого соединения.</p></div></div></section>
     <section class="section-dark testing" id="testing">
       <div class="container">
         <div class="section-head light">
@@ -155,10 +157,10 @@
         <div class="section-head"><div class="accent-line"></div><h2>Как принять участие</h2><p>Чтобы подать заявку, необходимо пройти короткий предварительный отбор.</p></div>
         <div class="participate-layout">
           <div class="steps">
-            <div class="step"><span>1</span><h3>Отправить заявку</h3><p>Нажмите на кнопку и отправьте сообщение в WhatsApp.</p></div>
-            <div class="step"><span>2</span><h3>Прикрепить резюме</h3><p>Укажите имя, город, опыт, методы сварки, материалы, толщины, чертежи и сертификаты.</p></div>
-            <div class="step"><span>3</span><h3>Пройти скрининг</h3><p>Короткое анкетирование или мини-собеседование для определения уровня подготовки.</p></div>
-            <div class="step"><span>4</span><h3>Получить подтверждение</h3><p>После скрининга участник получает информацию о формате, дате и группе.</p></div>
+            <div class="step" data-scroll-scene="step"><span>1</span><h3>Отправить заявку</h3><p>Нажмите на кнопку и отправьте сообщение в WhatsApp.</p></div>
+            <div class="step" data-scroll-scene="step"><span>2</span><h3>Прикрепить резюме</h3><p>Укажите имя, город, опыт, методы сварки, материалы, толщины, чертежи и сертификаты.</p></div>
+            <div class="step" data-scroll-scene="step"><span>3</span><h3>Пройти скрининг</h3><p>Короткое анкетирование или мини-собеседование для определения уровня подготовки.</p></div>
+            <div class="step" data-scroll-scene="step"><span>4</span><h3>Получить подтверждение</h3><p>После скрининга участник получает информацию о формате, дате и группе.</p></div>
           </div>
           <aside class="code-box">
             <h3>Код участника</h3>
