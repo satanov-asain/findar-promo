@@ -563,3 +563,12 @@ legend { padding: 0; margin-bottom: 9px; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.evidence-photo {
+  background-image: linear-gradient(145deg, #d8e6f5, #8ca3bd 52%, #58728e);
+}
+.evidence-photo img { padding: clamp(4px, .6vw, 8px); }
+.evidence-photo figcaption { background: var(--paper); }
+.contact {
+  background-image: radial-gradient(ellipse at 21% 34%, #183957, #0b1830 65%, #09172a);
+}
