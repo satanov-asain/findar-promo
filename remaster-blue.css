@@ -54,6 +54,7 @@ p, h1, h2, h3, dl, dd, figure { margin: 0; }
   background: var(--night-deeper);
   color: #f4f7fd;
   border-bottom: 1px solid var(--night-line);
+  background-image: linear-gradient(115deg, #253b57, #172437);
 }
 .header-inner {
   min-height: 72px;
