@@ -14,20 +14,24 @@
   <link rel="stylesheet" href="findar-drafting.css">
   <link rel="stylesheet" href="scroll-scenes.css">
   <script type="module" src="scroll-scenes.js"></script>
+  <link rel="stylesheet" href="site-header.css">
 </head>
 <body>
   <div class="finish-progress" aria-hidden="true"></div>
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header-inner">
+      <div class="logo-card"><img src="assets/findar-logo.png" width="982" height="368" alt="FINDAR"></div>
+      <div class="lang-switch" aria-label="Выбор языка">
+        <button type="button" data-lang="kk">KZ</button>
+        <button type="button" data-lang="ru" class="active">RU</button>
+        <button type="button" data-lang="fi">FI</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
   <main class="page">
 <section class="hero lab-cover">
-      <div class="finish-depth" aria-hidden="true"></div><div class="container hero-inner">        <div class="site-header" id="siteHeader">
-          <div class="logo-card"><img src="assets/findar-logo.png" width="982" height="368" alt="FINDAR"></div>
-          <div class="lang-switch" aria-label="Выбор языка">
-            <button type="button" data-lang="kk">KZ</button>
-            <button type="button" data-lang="ru" class="active">RU</button>
-            <button type="button" data-lang="fi">FI</button>
-            <button type="button" data-lang="en">EN</button>
-          </div>
-        </div>
+      <div class="finish-depth" aria-hidden="true"></div><div class="container hero-inner">
         <div class="lab-grid"><div class="cover-copy"><p class="kicker">Лаборатория сварки</p>
         <h1>Шов в разрезе</h1><p class="intro">Поверните модель и рассмотрите угловой шов. В мастерской FINDAR сварщики выполняют практическое задание и получают разбор результата.</p><div class="hero-actions"><a class="btn primary hero-wa wa-link" href="#participate">Записаться через WhatsApp</a><a class="btn secondary" href="#about">Смотреть образцы</a></div></div>
         <figure class="instrument">
