@@ -11,6 +11,7 @@
   <script defer src="archive-copy.js"></script>
   <script defer src="archive.js"></script>
   <link rel="stylesheet" href="findar-polish.css">
+  <link rel="stylesheet" href="findar-drafting.css">
 </head>
 <body id="top">
   <div class="finish-progress" aria-hidden="true"></div>
@@ -53,7 +54,7 @@
         </div>
       </div>
       <figure class="hero-figure">
-        <div class="hero-photo">
+        <div class="hero-photo draft-frame"><span class="draft-frame-line" aria-hidden="true"></span>
           <img src="assets/work-2.jpg" alt="Фотография поверхности углового шва" data-alt="surfaceAngle" width="520" height="310" fetchpriority="high">
           <span class="photo-reticle" aria-hidden="true"></span>
         </div>
@@ -226,9 +227,14 @@
         <form method="dialog"><button class="close-button" type="submit" data-copy="close">Закрыть</button></form>
       </header>
       <div class="viewer-grid">
-        <figure class="viewer-photo" data-mode="original">
+        <figure class="viewer-photo draft-frame" data-mode="original"><span class="draft-frame-line" aria-hidden="true"></span>
           <img id="viewer-image" alt="" width="520" height="310">
           <span class="viewer-point" aria-hidden="true"></span>
+          <div class="draft-coordinates" aria-hidden="true">
+            <div class="draft-columns"><span>A</span><span>B</span><span>C</span></div>
+            <div class="draft-rows"><span>1</span><span>2</span><span>3</span></div>
+            <span class="draft-zone"></span>
+          </div>
         </figure>
         <div class="viewer-note">
           <p id="viewer-observation"></p>

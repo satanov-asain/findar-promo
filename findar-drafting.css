@@ -1,0 +1,119 @@
+/* Technical layers sit inside media frames and use the branch's existing accent. */
+:root {
+  --draft-ink: var(--finish-accent, #a0e3d8);
+  --draft-minor: color-mix(in srgb, var(--draft-ink) 12%, transparent);
+  --draft-major: color-mix(in srgb, var(--draft-ink) 24%, transparent);
+  --draft-mesh: linear-gradient(0deg, var(--draft-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--draft-major) 1px, transparent 1px),
+    linear-gradient(0deg, var(--draft-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--draft-minor) 1px, transparent 1px);
+  --draft-mesh-size: 90px 90px, 90px 90px, 18px 18px, 18px 18px;
+}
+.finish-depth::before {
+  background-image: var(--draft-mesh);
+  background-size: var(--draft-mesh-size);
+  mask-image: linear-gradient(90deg, transparent 47%, #000 100%);
+}
+:where(.draft-frame) { position: relative; isolation: isolate; }
+.draft-frame .draft-frame-line {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  inset: clamp(6px, 1.06vw, 16px);
+  border: 1px solid color-mix(in srgb, var(--draft-ink) 55%, transparent);
+  border-radius: 3px;
+  background:
+    linear-gradient(var(--draft-ink), var(--draft-ink)) 0 0 / 18px 1px,
+    linear-gradient(var(--draft-ink), var(--draft-ink)) 0 0 / 1px 18px,
+    linear-gradient(var(--draft-ink), var(--draft-ink)) 100% 100% / 18px 1px,
+    linear-gradient(var(--draft-ink), var(--draft-ink)) 100% 100% / 1px 18px;
+  background-repeat: no-repeat;
+}
+.draft-frame.draft-grid .draft-frame-line {
+  background-image: var(--draft-mesh);
+  background-size: var(--draft-mesh-size);
+  background-repeat: repeat;
+  opacity: .65;
+}
+.draft-sheet {
+  display: flex;
+  justify-content: space-between;
+  gap: .7rem 1.1rem;
+  flex-wrap: wrap;
+  padding: .64rem 1rem;
+  border-block-start: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .05em;
+  font-size: .8rem;
+}
+.draft-sheet > :first-child { font-weight: 700; }
+.draft-sheet > :last-child { font-family: ui-monospace, monospace; }
+.draft-loupe {
+  display: grid;
+  grid-template-columns: minmax(84px, 160px) minmax(0,1fr);
+  gap: 14px;
+  align-items: center;
+}
+.draft-loupe-sample {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 520 / 310;
+  border: 1px solid var(--draft-ink);
+  border-radius: 5px;
+}
+.draft-loupe-sample img {
+  position: absolute;
+  width: 280%;
+  height: 280%;
+  max-width: none;
+  object-fit: cover;
+  top: calc(50% - var(--draft-y, 56%) * 2.8);
+  left: calc(50% - var(--draft-x, 70%) * 2.8);
+}
+.image-board[data-active="toe"] { --draft-x: 77%; --draft-y: 56%; }
+.image-board[data-active="end"] { --draft-x: 48%; --draft-y: 78%; }
+.image-board .photo-layer { --zoom: 1; }
+.viewer-photo .draft-coordinates {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  inset: 0;
+  background-image: linear-gradient(90deg, transparent calc(100% - 1px), var(--draft-major) 0),
+    linear-gradient(0deg, transparent calc(100% - 1px), var(--draft-major) 0);
+  background-size: calc(100% / 3) 100%, 100% calc(100% / 3);
+}
+.viewer-photo[data-mode="annotation"] .draft-coordinates { display: block; }
+.draft-columns,.draft-rows {
+  position: absolute;
+  display: grid;
+  color: #f2fbf7;
+  text-shadow: 0 1px 3px #101918, 1px 0 3px #101918;
+  font: 700 .72rem/1 ui-monospace, monospace;
+}
+.draft-columns { inset: 7px 0 auto; grid-template-columns: repeat(3,1fr); text-align: center; }
+.draft-rows { inset: 0 auto 0 7px; grid-template-rows: repeat(3,1fr); align-items: center; }
+.viewer-photo[data-mode="annotation"] .viewer-point { z-index: 3; }
+.draft-zone {
+  position: absolute;
+  z-index: 4;
+  left: var(--point-x);
+  top: var(--point-y);
+  transform: translate(17px, -120%);
+  font: 700 .72rem/1 ui-monospace, monospace;
+  color: #f2fbf7;
+  background: #213632;
+  border: 1px solid var(--draft-ink);
+  border-radius: 3px;
+  padding: .3rem .42rem;
+}
+@media (max-width: 620px) {
+  .finish-depth::before { animation: none !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .draft-loupe-sample img { transition: top .24s ease-out, left .24s ease-out; }
+  .viewer-photo[data-mode="annotation"] .draft-coordinates {
+    animation: draft-expose .3s ease-out both;
+  }
+}
+@keyframes draft-expose { from { opacity: .2; } to { opacity: 1; } }

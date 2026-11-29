@@ -147,6 +147,9 @@ function showMaterial(card, source) {
   const [x, y] = observations[card.dataset.id].point;
   viewerPhoto.style.setProperty('--point-x', x + '%');
   viewerPhoto.style.setProperty('--point-y', y + '%');
+  const col = Math.min(2, Math.floor(x * 3 / 100));
+  const row = Math.min(3, Math.floor(y * 3 / 100) + 1);
+  viewerPhoto.querySelector('.draft-zone').textContent = 'ABC'[col] + row;
   renderViewer();
   viewer.showModal();
   viewerTitle.focus({ preventScroll: true });
