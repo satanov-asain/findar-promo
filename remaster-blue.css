@@ -353,14 +353,18 @@ legend { padding: 0; margin-bottom: 9px; font-weight: 700; }
 .view-switch button:not([aria-pressed="true"]):hover { background: #e9f1fd; }
 .view-switch button[aria-pressed="true"] { color: #fff; background: var(--blue); }
 .task-figure { position: relative; }
-.task-image {
+.task-drafting-field {
   position: relative;
   aspect-ratio: 1.75;
   overflow: hidden;
-  background:
-    linear-gradient(to right, #8499b21e 1px, transparent 1px) 0 0 / 30px 30px,
-    linear-gradient(to bottom, #8499b21e 1px, transparent 1px) 0 0 / 30px 30px,
-    #f4f7fb;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 48% 38%, #fff 0%, #f4f8fd 44%, #dce7f4 84%, #d1deee 100%);
+}
+.task-image {
+  position: absolute;
+  inset: 0;
+  /* Blend the pale paper of the source sheets with the field below. */
+  mix-blend-mode: multiply;
 }
 .task-image img { height: 100%; width: 100%; object-fit: contain; }
 .task-image .incoming { position: absolute; inset: 0; }
@@ -541,7 +545,7 @@ legend { padding: 0; margin-bottom: 9px; font-weight: 700; }
   .controls { gap: 16px; }
   .sheet-details div { padding: 10px 8px; }
   .sheet-details dd { font-size: 14px; overflow-wrap: anywhere; }
-  .task-image { aspect-ratio: 1.55; }
+  .task-drafting-field { aspect-ratio: 1.55; }
   .steps { grid-template-columns: 1fr; gap: 0; padding-left: 10px; margin-bottom: 29px; }
   .steps li { padding: 0 0 22px 15px; border-top: 0; border-left: 2px solid #adbfce; }
   .steps li::before { inset: 0 auto 0 -2px; width: 2px; height: auto; transform: scaleY(0); transform-origin: top; }
