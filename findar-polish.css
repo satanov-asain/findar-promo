@@ -133,3 +133,13 @@
   .hero-top .lang-switch button { padding: 8px 7px; }
   .steps { grid-template-columns: minmax(0,1fr); }
 }
+
+.classic-header {
+  border-bottom: 1px solid #354658;
+  background: linear-gradient(115deg, #10243b, #05080b);
+  padding-top: env(safe-area-inset-top);
+}
+.classic-header .hero-top { align-items: center; padding-block: 12px; }
+@media (max-width: 620px) {
+  .classic-header .hero-top { padding-block: 8px; }
+}
