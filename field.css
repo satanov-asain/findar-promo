@@ -42,6 +42,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background: var(--paper);
   border-bottom: 1px solid var(--rule);
   padding-top: env(safe-area-inset-top);
+  background-image: linear-gradient(115deg, #f8f4eb, #eae4d7);
 }
 .masthead-inner {
   min-height: var(--head);
