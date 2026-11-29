@@ -355,3 +355,20 @@ section.testing .positions h3 {text-align:left}
   .site-header .lang-switch button { min-width: 28px; padding-inline: 7px; }
   main :is(h1, h2, h3) { overflow-wrap: anywhere; }
 }
+
+/* The cover reads like a sheet of warm stock next to the photograph. */
+.hero.press-cover {
+  background-image: radial-gradient(ellipse at 20% 35%, #faf5ec, #f3eee5 57%, #e5dbce);
+}
+.cover-image, .frames {
+  background-image: linear-gradient(145deg, #b7a394, #51453d 52%, #2c2623);
+}
+.cover-image { padding: clamp(4px, .65vw, 9px); }
+.frames .frame {
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+}
+.cta {
+  background-image: radial-gradient(ellipse at 20% 33%, #2a405f, #142238 68%, #112034);
+}
