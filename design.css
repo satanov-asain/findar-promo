@@ -374,3 +374,17 @@ section.testing .positions h3 {text-align:left}
   .site-header .lang-switch button { min-width: 28px; padding-inline: 7px; }
   main :is(h1, h2, h3) { overflow-wrap: anywhere; }
 }
+
+/* Graphite surrounds the optical instruments and the registration panel. */
+.hero.lab-cover {
+  background-image: radial-gradient(ellipse at 24% 24%, #242d30, #14191b 68%);
+}
+.model-window {
+  background-image: radial-gradient(ellipse at 48% 36%, #35444a, #1c2528 74%, #141b1e);
+}
+.specimen-stage {
+  background-image: radial-gradient(ellipse at 46% 36%, #485454, #303838 62%, #1f2829);
+}
+.cta {
+  background-image: radial-gradient(ellipse at 21% 30%, #2e3838, #12191b 74%);
+}

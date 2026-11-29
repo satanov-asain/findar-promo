@@ -158,3 +158,17 @@
     to { clip-path:inset(0); transform:translateY(0); opacity:1 }
   }
 }
+
+.inspection .study-hero {
+  background-image: radial-gradient(ellipse at 21% 27%, #2b382e, #1a241d 70%, #151e18);
+}
+.inspection .image-board {
+  padding: clamp(4px, .65vw, 9px);
+  background-image: linear-gradient(150deg, #607168, #303d34 44%, #19251e);
+}
+.inspection .study-follow {
+  background-image: radial-gradient(ellipse at 25% 38%, #ebeee6, #dde1d3 68%, #ced7c9);
+}
+.inspection .cta {
+  background-image: radial-gradient(ellipse at 21% 30%, #354438, #17221b 75%);
+}
