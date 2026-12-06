@@ -79,8 +79,261 @@ const strings = {
   backTop: ['Back to top ↑', 'Жоғары ↑', 'Ylös ↑'],
 };
 
+Object.assign(strings, {
+  "aboutKicker": [
+    "01 / About the centre",
+    "01 / Орталық туралы",
+    "01 / Tietoa keskuksesta"
+  ],
+  "aboutTitle": [
+    "Welder assessment and training centre",
+    "Дәнекерлеушілерді кәсіби бағалау және даярлау орталығы",
+    "Hitsaajien ammattitaidon arviointi- ja koulutuskeskus"
+  ],
+  "aboutIntro": [
+    "We assess the practical skills of welding personnel against applicable standards and technical requirements, evaluate welded joints and help develop professional skills at our training centre.",
+    "Дәнекерлеу өндірісі мамандарының практикалық дағдыларын қолданылатын стандарттар мен техникалық талаптарға сай бағалаймыз. Дәнекерленген қосылыстардың сапасын тексеріп, өз оқу орталығымызда кәсіби дағдыларды дамытамыз.",
+    "Arvioimme hitsausalan ammattilaisten käytännön osaamista sovellettavien standardien ja teknisten vaatimusten mukaisesti, tarkastamme hitsausliitosten laatua ja kehitämme ammattitaitoa omassa koulutuskeskuksessamme."
+  ],
+  "aboutCta": [
+    "Contact the centre",
+    "Орталықпен байланысу",
+    "Ota yhteyttä"
+  ],
+  "aboutMore": [
+    "International project",
+    "Халықаралық жоба",
+    "Kansainvälinen hanke"
+  ],
+  "aboutCaption": [
+    "Practice · Inspection · Training",
+    "Тәжірибе · Бақылау · Даярлық",
+    "Harjoittelu · Tarkastus · Koulutus"
+  ],
+  "ndtLabel": [
+    "Non-destructive testing / NDT",
+    "Бұзбай бақылау әдістері / NDT",
+    "Rikkomaton aineenkoetus / NDT"
+  ],
+  "ndtVT": [
+    "Visual",
+    "Визуалды",
+    "Silmämääräinen"
+  ],
+  "ndtPT": [
+    "Penetrant",
+    "Капиллярлық",
+    "Tunkeumaneste"
+  ],
+  "ndtMT": [
+    "Magnetic particle",
+    "Магниттік ұнтақты",
+    "Magneettijauhe"
+  ],
+  "ndtUT": [
+    "Ultrasonic",
+    "Ультрадыбыстық",
+    "Ultraääni"
+  ],
+  "ndtRT": [
+    "Radiographic",
+    "Радиографиялық",
+    "Radiografinen"
+  ],
+  "dtLabel": [
+    "Destructive testing / DT",
+    "Бұза сынау / DT",
+    "Rikkova aineenkoetus / DT"
+  ],
+  "dtFracture": [
+    "Fracture test",
+    "Сындыру сынағы",
+    "Murtokoe"
+  ],
+  "dtInfo": [
+    "Inspection methods are selected for each task.",
+    "Бақылау әдістері нақты тапсырмаға сай таңдалады.",
+    "Tarkastusmenetelmät valitaan tehtävän vaatimusten mukaan."
+  ],
+  "projectKicker": [
+    "02 / International project",
+    "02 / Халықаралық жоба",
+    "02 / Kansainvälinen hanke"
+  ],
+  "projectIntro": [
+    "A joint project between FINDAR and Finnish partner CC MASTERS to select and assess welders against the technical requirements of manufacturers and prospective employers in Finland.",
+    "FINDAR мен финляндиялық CC MASTERS серіктесінің Финляндиядағы өндіріс кәсіпорындары мен әлеуетті жұмыс берушілердің техникалық талаптарына сай дәнекерлеушілерді іріктеу және сынау жөніндегі бірлескен жобасы.",
+    "FINDARin ja suomalaisen kumppanin CC MASTERSin yhteishanke, jossa hitsaajia valitaan ja arvioidaan Suomessa toimivien valmistajien ja mahdollisten työnantajien teknisten vaatimusten mukaisesti."
+  ],
+  "routeKz": [
+    "Kazakhstan",
+    "Қазақстан",
+    "Kazakstan"
+  ],
+  "routeFi": [
+    "Finland",
+    "Финляндия",
+    "Suomi"
+  ],
+  "path01": [
+    "Practical assessment",
+    "Практикалық сынақ",
+    "Käytännön arviointi"
+  ],
+  "path02": [
+    "Evaluation of results",
+    "Нәтижелерді бағалау",
+    "Tulosten arviointi"
+  ],
+  "path03": [
+    "Adaptation and training",
+    "Бейімделу және даярлық",
+    "Perehdytys ja koulutus"
+  ],
+  "path04": [
+    "Potential employment",
+    "Жұмысқа орналасу мүмкіндігі",
+    "Mahdollisuus työllistyä"
+  ],
+  "successTitle": [
+    "Successfully passed the assessment?",
+    "Сынақтан сәтті өттіңіз бе?",
+    "Läpäisitkö arvioinnin?"
+  ],
+  "successText": [
+    "Candidates who pass the project assessment gain access to the training centre for orientation to standards, technologies and workplace culture used in Finland, as well as everyday life and work in the country.",
+    "Жоба аясындағы сынақтан сәтті өткен үміткерлер оқу орталығына қол жеткізеді: Финляндияда қолданылатын стандарттарға, технологияларға және өндіріс мәдениетіне бейімделіп, елдегі өмір мен жұмыс ерекшеліктерімен танысады.",
+    "Hankkeen arvioinnin läpäisseet ehdokkaat pääsevät koulutuskeskukseen perehtymään Suomessa käytettäviin standardeihin, teknologioihin ja työkulttuuriin sekä maassa asumiseen ja työskentelyyn."
+  ],
+  "projectNote": [
+    "Employment depends on employer requirements, selection results and necessary permits; passing the assessment does not guarantee a job.",
+    "Жұмысқа орналасу жұмыс берушінің талаптарына, іріктеу нәтижелеріне және қажетті рұқсаттарға байланысты; сынақтан өту жұмысқа кепілдік бермейді.",
+    "Työllistyminen riippuu työnantajan vaatimuksista, valinnan tuloksista ja tarvittavista luvista; arvioinnin läpäisy ei takaa työpaikkaa."
+  ],
+  "projectTraining": [
+    "Training programme",
+    "Даярлық бағдарламасы",
+    "Koulutusohjelma"
+  ],
+  "trainingKicker": [
+    "04 / Practical training",
+    "04 / Практикалық даярлық",
+    "04 / Käytännön koulutus"
+  ],
+  "trainingTitle": [
+    "Training centre",
+    "Оқу орталығы",
+    "Koulutuskeskus"
+  ],
+  "trainingIntro": [
+    "We develop skills needed in manufacturing, from understanding technical documentation to completing welding and assembly operations to a work order. Training uses practical exercises and review of mistakes.",
+    "Өндірісте қажет дағдыларды дамытамыз: техникалық құжаттаманы түсінуден бастап тапсырма бойынша дәнекерлеу және құрастыру операцияларын орындауға дейін. Оқу практикалық жаттығулар мен қателерді талдауға негізделеді.",
+    "Kehitämme tuotannossa tarvittavaa osaamista teknisten asiakirjojen ymmärtämisestä hitsaus- ja kokoonpanotehtävien suorittamiseen. Koulutus perustuu käytännön harjoituksiin ja virheiden käsittelyyn."
+  ],
+  "weldDrawTitle": [
+    "Reading welding drawings",
+    "Дәнекерлеу сызбаларын оқу",
+    "Hitsauspiirustusten lukeminen"
+  ],
+  "weldDrawText": [
+    "Weld symbols, joint types, welding positions and workmanship and quality requirements. Learn to interpret technical work orders correctly.",
+    "Жік белгілері, қосылыс түрлері, дәнекерлеу қалыптары, орындау және сапа талаптары. Техникалық тапсырманы дұрыс түсіндіруді үйренеміз.",
+    "Hitsausmerkinnät, liitostyypit, hitsausasennot sekä työn toteutus- ja laatuvaatimukset. Harjoittelemme teknisten tehtävien tulkintaa."
+  ],
+  "assemblyTitle": [
+    "Reading assembly drawings",
+    "Құрастыру сызбаларын оқу",
+    "Kokoonpanopiirustusten lukeminen"
+  ],
+  "assemblyText": [
+    "Study product components, dimensions and part relationships, assembly sequence, tolerances and geometry checks before welding.",
+    "Бұйым құрамын, өлшемдер мен бөлшектердің орналасуын, құрастыру ретін, рұқсаттарды және дәнекерлеуге дейін геометрияны бақылауды үйренеміз.",
+    "Tutustumme tuotteen osiin, mittoihin ja osien keskinäiseen sijaintiin, kokoonpanojärjestykseen, toleransseihin ja geometrian tarkastukseen ennen hitsausta."
+  ],
+  "practiceTitle": [
+    "Practice and feedback",
+    "Практика және нәтижелерді талдау",
+    "Harjoittelu ja palaute"
+  ],
+  "practiceText": [
+    "Practise edge preparation, fit-up, reading work orders and hands-on tasks, then review common mistakes. International project participants receive orientation training after passing the assessment.",
+    "Жиектерді дайындау мен құрастыруды, тапсырмаларды оқуды және практикалық жаттығуларды орындаймыз, жиі кездесетін қателерді талдаймыз. Халықаралық жоба қатысушыларына сәтті сынақтан кейін бейімдеу даярлығы қарастырылған.",
+    "Harjoittelemme railon valmistelua, sovitusta, tehtävien lukemista ja käytännön työtehtäviä sekä käsittelemme tavallisia virheitä. Kansainvälisen hankkeen osallistujille järjestetään perehdytystä arvioinnin läpäisyn jälkeen."
+  ],
+  "trainingCta": [
+    "Ask about training",
+    "Даярлық туралы білу",
+    "Kysy koulutuksesta"
+  ],
+  "newTaskKicker": [
+    "03 / Practical assessment",
+    "03 / Практикалық сынақ",
+    "03 / Käytännön arviointi"
+  ],
+  "newTaskTitle": [
+    "Assessment work order",
+    "Сынақ тапсырмасы",
+    "Arviointitehtävä"
+  ],
+  "taskIntroNew": [
+    "Assessment covers MAG processes 135 and 136. Candidates complete a practical task and the result is evaluated against agreed requirements. Select a process and weld type to view an example in position PF.",
+    "Сынақ 135 және 136 (MAG) әдістері бойынша жүргізіледі. Үміткер практикалық тапсырманы орындайды, нәтижесі келісілген талаптар бойынша бағаланады. PF қалпындағы тапсырма үлгісімен танысу үшін әдіс пен жік түрін таңдаңыз.",
+    "Arviointi kattaa MAG-prosessit 135 ja 136. Ehdokas suorittaa käytännön tehtävän, ja tulos arvioidaan sovittujen vaatimusten perusteella. Valitse prosessi ja hitsityyppi nähdäksesi esimerkin PF-asennossa."
+  ],
+  "taskNoteNew": [
+    "The simulator is for familiarisation. Exact parameters and acceptance criteria are provided before the assessment.",
+    "Симулятор танысуға арналған. Нақты параметрлер мен қабылдау критерийлері сынақ алдында хабарланады.",
+    "Simulaattori on tarkoitettu tutustumiseen. Tarkat parametrit ja hyväksymiskriteerit ilmoitetaan ennen arviointia."
+  ],
+  "newContactKicker": [
+    "05 / Contact and registration",
+    "05 / Байланыс және тіркелу",
+    "05 / Yhteystiedot ja ilmoittautuminen"
+  ],
+  "newContactTitle": [
+    "Contact us",
+    "Бізбен байланысыңыз",
+    "Ota yhteyttä"
+  ],
+  "newContactIntro": [
+    "Interested in an assessment, training or cooperation? Contact FINDAR and tell us about your experience and reason for getting in touch.",
+    "Сынақтан өткіңіз келе ме, даярлық немесе ынтымақтастық туралы білгіңіз келе ме? FINDAR-ға жазып, тәжірибеңіз бен мақсатыңызды айтыңыз.",
+    "Kiinnostaako arviointi, koulutus tai yhteistyö? Ota yhteyttä FINDARiin ja kerro kokemuksestasi ja yhteydenottosi syystä."
+  ],
+  "contactNoBooking": [
+    "Dates and participation conditions are agreed individually.",
+    "Қатысу күні мен шарттары жеке келісіледі.",
+    "Ajankohdasta ja osallistumisehdoista sovitaan erikseen."
+  ],
+  "fiveNavabout": [
+    "About",
+    "Орталық",
+    "Keskus"
+  ],
+  "fiveNavproject": [
+    "Project",
+    "Жоба",
+    "Hanke"
+  ],
+  "fiveNavtask": [
+    "Assessment",
+    "Сынақ",
+    "Arviointi"
+  ],
+  "fiveNavtraining": [
+    "Training",
+    "Даярлық",
+    "Koulutus"
+  ],
+  "fiveNavparticipate": [
+    "Contact",
+    "Байланыс",
+    "Yhteys"
+  ]
+});
+
 const dynamic = {
-  title: ['FINDAR — Карта испытания', 'FINDAR — Assessment work order', 'FINDAR — Сынақ картасы', 'FINDAR — Arvioinnin tehtäväkortti'],
+  title: ['FINDAR — Центр оценки и подготовки сварщиков', 'FINDAR — Welder assessment and training centre', 'FINDAR — Дәнекерлеушілерді бағалау және даярлау орталығы', 'FINDAR — Hitsaajien arviointi- ja koulutuskeskus'],
   process135: ['MAG, сплошная проволока', 'MAG, solid wire', 'MAG, тұтас сым', 'MAG, umpilanka'],
   process136: ['MAG, порошковая проволока', 'MAG, flux-cored wire', 'MAG, ұнтақты сым', 'MAG, täytelanka'],
   millimetres: ['мм', 'mm', 'мм', 'mm'],
@@ -104,7 +357,6 @@ const sheets = new Map([
   ['136-bw', 'welding-position-bw-pf-bs.png'],
   ['136-fw', 'welding-position-fw-pf-ml.png'],
 ]);
-const wires = {135: 'G3Si1 Ø1.2', 136: 'T 50 6 1.5Ni Ø1.2'};
 const form = document.querySelector('#task-controls');
 const figure = document.querySelector('#diagram');
 const imageFrame = figure.querySelector('.task-image');
@@ -172,12 +424,10 @@ function updateBrief() {
     'method-description': text('process' + state.method),
     'joint-code': state.joint.toUpperCase(),
     'joint-description': text(state.joint === 'bw' ? 'jointBw' : 'jointFw'),
-    wire: wires[state.method] + ' ' + text('millimetres'),
   };
   Object.entries(values).forEach(([key, value]) => {
     document.querySelectorAll('[data-' + key + ']').forEach(element => { element.textContent = value; });
   });
-  document.querySelector('[data-joint-preview]').dataset.jointPreview = state.joint;
   form.elements.method.value = state.method;
   form.elements.joint.value = state.joint;
   document.querySelector('#whatsapp').href = 'https://wa.me/77017170111?text=' + encodeURIComponent(
@@ -238,7 +488,7 @@ async function updateIllustration() {
 
 function highlightDetails(previous) {
   if (reducedMotion.matches) return;
-  const changed = previous.method !== state.method ? '[data-method-description], [data-wire]' : '[data-task-code]';
+  const changed = previous.method !== state.method ? '[data-method-description], [data-task-code]' : '[data-task-code]';
   document.querySelectorAll('.task-sheet ' + changed.replaceAll(', ', ', .task-sheet ')).forEach(element => {
     element.getAnimations?.().forEach(animation => animation.cancel());
     element.animate?.([{opacity: .55}, {opacity: 1}], {duration: 210, easing: 'ease-out'});
