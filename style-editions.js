@@ -2,7 +2,7 @@
 (() => {
  const locale=()=>document.documentElement.lang||'ru';
  const words={ru:['Открыть фото','Закрыть','Предыдущее фото','Следующее фото'],en:['Open photo','Close','Previous photo','Next photo'],kk:['Фотосуретті ашу','Жабу','Алдыңғы фото','Келесі фото'],fi:['Avaa kuva','Sulje','Edellinen kuva','Seuraava kuva']};
- const labels=()=>words[locale()]||words.ru;
+ const labels=()=>{const e=window.FINDAR_LOCALES?.[locale()];return e?[e.photoOpen,e.photoClose,e.photoPrev,e.photoNext]:(words[locale()]||words.ru)};
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const dlg=document.createElement('dialog');
  if(typeof dlg.showModal==='function'){
@@ -21,7 +21,7 @@
    function sync(){const x=track.getBoundingClientRect().left;let current=0;let dist=Infinity;frames.forEach((f,i)=>{const d=Math.abs(f.getBoundingClientRect().left-x);if(d<dist){dist=d;current=i}});indicator.textContent=(current+1)+' / '+frames.length}
    frames.forEach((frame,i)=>{const img=imgs[i];if(!img)return;const button=document.createElement('button');button.type='button';button.className='ed-photo-open';button.setAttribute('aria-label',labels()[0]+' '+(i+1));img.replaceWith(button);button.append(img);button.addEventListener('click',()=>{entries=imgs;index=i;trigger=button;title.textContent=gallery.querySelector('h3').textContent;display();dlg.showModal();close.focus()})});
    track.addEventListener('scroll',sync,{passive:true});if('ResizeObserver' in window)new ResizeObserver(sync).observe(track);else window.addEventListener('resize',sync);sync();
-   document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>frames.forEach((f,i)=>f.querySelector('button')?.setAttribute('aria-label',labels()[0]+' '+(i+1)))));
+   document.addEventListener('findar:languagechange',()=>frames.forEach((f,i)=>f.querySelector('button')?.setAttribute('aria-label',labels()[0]+' '+(i+1))));
   });
  }
  const route=document.querySelector('.partner-route'),plane=document.querySelector('[data-ed-plane]'),flight=document.querySelector('[data-ed-flight]');

@@ -808,6 +808,7 @@ Object.assign(strings, {
 });
 Object.assign(strings, {"heroRegisterGold":["Register for assessment","Сынаққа жазылу","Ilmoittaudu arviointiin"],"practiceNav":["Practice","Практика","Harjoittelu"]});
 Object.assign(strings, {"commandMenu":["Menu","Мәзір","Valikko"],"commandHeroIntro":["Practical assessment and professional training of welders against international standards.","Халықаралық стандарттар бойынша дәнекерлеушілерді практикалық сынау және кәсіби даярлау.","Hitsaajien käytännön arviointi ja ammatillinen koulutus kansainvälisten standardien mukaisesti."],"commandHeroTitle":["Assessment and training","Бағалау және даярлау","Arviointi ja koulutus"],"commandHeroWelders":["of welders","дәнекерлеушілерді","hitsaajille"],"commandWhatsApp":["Contact on WhatsApp","WhatsApp-қа жазу","Ota yhteyttä WhatsAppissa"],"commandQuick":["Choose an assessment task","Сынақ тапсырмасын таңдаңыз","Valitse arviointitehtävä"],"commandOptional":["Optional","Қалауыңызша","Valinnainen"],"commandViewTask":["Open simulator","Симуляторды ашу","Avaa simulaattori"],"commandCopy":["Copy code","Кодты көшіру","Kopioi koodi"]});
+Object.assign(strings, {"regIntro":["Complete the participant form for the international project.","Халықаралық жоба қатысушысының сауалнамасын толтырыңыз.","Täytä kansainvälisen hankkeen osallistujalomake."],"taskIntroNew":["The practical assessment is the first selection stage of the international project. Candidates weld a joint to a work order; sample quality, compliance with technical requirements and practical skills are then evaluated. The project covers MAG processes 135 and 136 in position PF.","Практикалық сынақ — халықаралық жобаның іріктеу кезеңі. Үміткер тапсырмаға сәйкес қосылысты дәнекерлейді; үлгінің сапасы, техникалық талаптарға сәйкестігі және практикалық дағдылары бағаланады. Жоба PF қалпындағы MAG 135 және 136 әдістерін қамтиды.","Käytännön koe on kansainvälisen hankkeen ensimmäinen valintavaihe. Hakija hitsaa liitoksen tehtävän mukaan; koekappaleen laatu, teknisten vaatimusten täyttyminen ja käytännön osaaminen arvioidaan. Hankkeessa käytetään MAG-prosesseja 135 ja 136 PF-asennossa."],"newContactIntro":["Complete the form in three steps. Your participant code and, if selected, the task will be included in the prepared message.","Сауалнаманы үш қадамда толтырыңыз. Қатысушы коды және таңдалған болса, тапсырма дайын хабарламаға қосылады.","Täytä lomake kolmessa vaiheessa. Osallistujakoodi ja mahdollisesti valittu tehtävä lisätään valmiiseen viestiin."],"regGeneralContact":["Other questions — contact us","Басқа сұрақтар — бізбен байланысу","Muut kysymykset — ota yhteyttä"]});
 const dynamic = {
   taskNotSelected: ['Не выбрано','Not selected','Таңдалмаған','Ei valittu'],
   taskGenericCTA: ['Записаться на тестирование','Register for assessment','Сынаққа жазылу','Ilmoittaudu arviointiin'],
@@ -828,7 +829,7 @@ const dynamic = {
   ],
 };
 
-const languages = ['ru', 'en', 'kk', 'fi'];
+const languages = ['ru', 'en', 'kk', 'fi', ...Object.keys(window.FINDAR_LOCALES || {})];
 const sheets = new Map([
   ['135-bw', 'welding-position-bw-pf.png'],
   ['135-fw', 'welding-position-fw-pf.png'],
@@ -878,6 +879,8 @@ function taskUrl(includeAnchor = false) {
 }
 
 function text(key) {
+  const extra = window.FINDAR_LOCALES?.[language];
+  if (extra) return extra[key] ?? dynamic[key]?.[1] ?? strings[key]?.[0] ?? originalStrings.get(key);
   const index = languages.indexOf(language);
   if (dynamic[key]) return dynamic[key][index];
   return index === 0 ? originalStrings.get(key) : strings[key]?.[index - 1] || originalStrings.get(key);
@@ -889,6 +892,8 @@ function updateCopy() {
   document.querySelectorAll('[data-copy]').forEach(element => { element.textContent = text(element.dataset.copy); });
   document.querySelectorAll('[data-aria]').forEach(element => element.setAttribute('aria-label', text(element.dataset.aria)));
   document.querySelectorAll('[data-language]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
+  const select = document.querySelector('#site-language');
+  if (select) select.value = language;
   document.querySelectorAll('.copy-status').forEach(status => { status.textContent = ''; });
 }
 
@@ -1008,12 +1013,16 @@ document.querySelectorAll('[data-view]').forEach(button => button.addEventListen
   document.querySelectorAll('[data-view]').forEach(option => option.setAttribute('aria-pressed', String(option === button)));
 }));
 
-document.querySelectorAll('[data-language]').forEach(button => button.addEventListener('click', () => {
-  language = button.dataset.language;
+function changeLanguage(value) {
+  if (!languages.includes(value)) return;
+  language = value;
   savePreference('findarLang', language, 'localStorage');
   updateCopy();
   updateBrief();
-}));
+  document.dispatchEvent(new CustomEvent('findar:languagechange', { detail: language }));
+}
+document.querySelectorAll('[data-language]').forEach(button => button.addEventListener('click', () => changeLanguage(button.dataset.language)));
+document.querySelector('#site-language')?.addEventListener('change', event => changeLanguage(event.target.value));
 
 async function copyLink() {
   const status = document.querySelector('#share-status');
@@ -1076,7 +1085,12 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
   kk:{method:'Кемінде бір дәнекерлеу әдісін таңдаңыз.',empty:'Бұл өрісті толтырыңыз.',intro:'Сәлеметсіз бе! Халықаралық жобаңыз аясында практикалық сынақтан өткім келеді.',person:'Үміткер туралы',skills:'Біліктілік және тәжірибе',task:'Таңдалған тапсырма',end:'Келесі кезеңдер туралы ақпарат берсеңіз, алғысымды білдіремін.',sent:'WhatsApp ашылады. Хабарламаны тексеріп, жіберіңіз.',code:'Қатысушы коды',name:'Т.А.Ә.',email:'Email',methods:'Дәнекерлеу әдістері',years:'Тәжірибе, жыл',gouging:'Доғалық жону (Gouging)',license:'Жүргізуші куәлігі',employer:'Соңғы жұмыс орны',none:'-'},
   fi:{method:'Valitse vähintään yksi hitsausprosessi.',empty:'Täytä tämä kenttä.',intro:'Hei! Haluaisin osallistua kansainvälisen hankkeenne käytännön arviointiin.',person:'Hakijan tiedot',skills:'Pätevyys ja kokemus',task:'Valittu tehtävä',end:'Olisin kiitollinen tiedosta seuraavista vaiheista.',sent:'WhatsApp avautuu. Tarkista ja lähetä viesti.',code:'Osallistujakoodi',name:'Koko nimi',email:'Email',methods:'Hitsausprosessit',years:'Kokemus, vuotta',gouging:'Talttaus (Gouging)',license:'Ajokortti',employer:'Viimeisin työnantaja',none:'-'}
  };
- const words=()=>messages[document.documentElement.lang]||messages.ru;
+ const words=()=>{
+  const locale=document.documentElement.lang;
+  if(messages[locale]) return messages[locale];
+  const e=window.FINDAR_LOCALES?.[locale];if(!e)return messages.ru;
+  return {method:e.waMethod,empty:e.waEmpty,intro:e.waIntro,person:e.waPerson,skills:e.waSkills,task:e.waTask,end:e.waEnd,sent:e.waSent,code:e.contactCode,name:e.regName,email:e.regEmail,methods:e.regMethods,years:e.regYears,gouging:e.regGouging,license:e.regLicense,employer:e.regEmployer,none:'-'};
+ };
  const val=name=>String(panel.elements.namedItem(name)?.value??'').trim().replace(/\s+/g,' ');
  const choice=name=>val(name)==='yes'?text('regYes'):val(name)==='no'?text('regNo'):words().none;
  function lines(){
@@ -1110,7 +1124,7 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
   for(let i=0;i<groups.length;i++){const invalid=invalidField(groups[i]);if(invalid){step=i;render(true);invalid.reportValidity();return}}
   review();status.textContent=words().sent;window.location.assign('https://wa.me/77017170111?text='+encodeURIComponent(message()));
  });
- document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>{processes[0].setCustomValidity('');if(step===2)review()}));
+ document.addEventListener('findar:languagechange',()=>{processes[0].setCustomValidity('');if(step===2)review()});
  document.querySelector('#task-controls')?.addEventListener('change',()=>{if(step===2)review()});
  window.addEventListener('popstate',()=>{if(step===2)review()});
  document.querySelector('#registration-code').textContent=code;
