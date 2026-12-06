@@ -140,3 +140,12 @@ html{scroll-padding-top:92px}
 .partner-route-fi strong::after{margin-left:auto}
 @media(max-width:1000px){.five-project-head{grid-template-columns:minmax(0,1fr);gap:18px}.partner-route{max-width:720px}.partner-route-label{font-size:clamp(12px,2.3vw,17px)}.partner-route-label strong{font-size:clamp(15px,3vw,24px)}}
 @media(max-width:720px){.five-project .partner-brand-heading{gap:8px;margin:12px 0 15px}.partner-brand-tile{border-radius:6px}.partner-brand-divider{height:27px}.partner-route{border-radius:10px}.partner-route-label{font-size:12px}.partner-route-label strong{font-size:clamp(12px,3.9vw,17px)}.partner-route-label strong::after{margin-top:5px;width:17px}.partner-route-fi{right:4%}.partner-route-kz{left:5%}}
+
+/* Final hero polish. The approved composition is kept intact on mobile. */
+.five-cover-route{position:relative;isolation:isolate;align-self:center;border-color:#7797b9;border-radius:16px;box-shadow:0 16px 48px #07142480,0 0 0 1px #9ebbe01c}
+.five-cover-route img{display:block;width:100%;height:auto;aspect-ratio:1050 / 959;object-fit:contain;background:#081628}
+.five-cover-route::after{content:"";position:absolute;inset:9px;pointer-events:none;z-index:2;opacity:.58;background:linear-gradient(#b5d5f9,#b5d5f9) left top/16px 1px no-repeat,linear-gradient(#b5d5f9,#b5d5f9) left top/1px 16px no-repeat,linear-gradient(#b5d5f9,#b5d5f9) right bottom/16px 1px no-repeat,linear-gradient(#b5d5f9,#b5d5f9) right bottom/1px 16px no-repeat}
+.five-standard{background:linear-gradient(155deg,#2b4c70 0%,#203c5e 42%,#142b4b 100%);box-shadow:inset 0 1px #ffffff18}
+.five-ndt>div{box-shadow:inset 0 1px #ffffff18}
+.task-sheet{box-shadow:0 8px 25px #1639570c}
+@media(max-width:720px){.five-cover-route{border-radius:11px}.five-cover-route img{aspect-ratio:1050 / 959;object-fit:contain}.five-cover-route::after{inset:7px;opacity:.45}}
