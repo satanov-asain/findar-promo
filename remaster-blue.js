@@ -806,6 +806,7 @@ Object.assign(strings, {
     "Täytä lomake kolmessa vaiheessa. Osallistujakoodi ja mahdollisesti valittu tehtävä lisätään FINDARille osoitettuun viestiin."
   ]
 });
+Object.assign(strings, {"heroRegisterGold":["Register for assessment","Сынаққа жазылу","Ilmoittaudu arviointiin"],"practiceNav":["Practice","Практика","Harjoittelu"]});
 const dynamic = {
   taskNotSelected: ['Не выбрано','Not selected','Таңдалмаған','Ei valittu'],
   taskGenericCTA: ['Записаться на тестирование','Register for assessment','Сынаққа жазылу','Ilmoittaudu arviointiin'],
