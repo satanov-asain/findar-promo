@@ -508,6 +508,178 @@ Object.assign(strings, {
   ]
 });
 
+Object.assign(strings, {
+  "regYes": [
+    "Yes",
+    "Иә",
+    "Kyllä"
+  ],
+  "regNo": [
+    "No",
+    "Жоқ",
+    "Ei"
+  ],
+  "regGroupContact": [
+    "Contact details",
+    "Жеке деректер",
+    "Yhteystiedot"
+  ],
+  "regName": [
+    "Full name",
+    "Т.А.Ә.",
+    "Koko nimi"
+  ],
+  "regEmail": [
+    "Email",
+    "Электрондық пошта",
+    "Sähköposti"
+  ],
+  "regGroupSkills": [
+    "Professional skills",
+    "Кәсіби дағдылар",
+    "Ammattitaito"
+  ],
+  "regMethods": [
+    "MIG/MAG welding processes",
+    "MIG/MAG дәнекерлеу әдістері",
+    "MIG/MAG-hitsausprosessit"
+  ],
+  "regSolid": [
+    "Solid wire",
+    "Тұтас сым",
+    "Umpilanka"
+  ],
+  "regFlux": [
+    "Flux-cored wire",
+    "Ұнтақты сым",
+    "Täytelanka"
+  ],
+  "regMulti": [
+    "Select one or both processes.",
+    "Екі әдісті де таңдауға болады.",
+    "Voit valita molemmat prosessit."
+  ],
+  "regGouging": [
+    "Gouging experience",
+    "Доғалық жону тәжірибесі",
+    "Talttauskokemus"
+  ],
+  "regYears": [
+    "Welding experience, years",
+    "Дәнекерлеуші тәжірибесі, жыл",
+    "Hitsauskokemus, vuotta"
+  ],
+  "regEmployer": [
+    "Most recent employer",
+    "Соңғы жұмыс орны",
+    "Viimeisin työnantaja"
+  ],
+  "regGroupExtra": [
+    "Additional details",
+    "Қосымша мәліметтер",
+    "Lisätiedot"
+  ],
+  "regLicense": [
+    "Driving licence",
+    "Жүргізуші куәлігі",
+    "Ajokortti"
+  ],
+  "regPrivate": [
+    "Family details are for discussing relocation support only, not selection. Optional in this mock-up.",
+    "Отбасы туралы мәліметтер тек бейімделуді талқылауға арналған, іріктеуге емес. Макетте міндетті емес.",
+    "Perhetiedot ovat vain muuttoon liittyvän tuen keskustelua varten, eivät valintaa. Luonnoksessa vapaaehtoisia."
+  ],
+  "regMarital": [
+    "Marital status",
+    "Отбасы жағдайы",
+    "Siviilisääty"
+  ],
+  "regSingle": [
+    "Single",
+    "Некеде емес",
+    "Naimaton"
+  ],
+  "regMarried": [
+    "Married",
+    "Некеде",
+    "Naimisissa"
+  ],
+  "regChildren": [
+    "Children",
+    "Балалары бар",
+    "Lapsia"
+  ],
+  "regPreviewTitle": [
+    "Choose a registration layout",
+    "Тіркелу дизайнын таңдаңыз",
+    "Valitse ilmoittautumislomakkeen asettelu"
+  ],
+  "regPreviewHint": [
+    "Five layouts of the same form. No data is stored or sent. Use fictional details.",
+    "Бір пішіннің бес нұсқасы. Деректер сақталмайды және жіберілмейді. Ойдан шығарылған деректерді қолданыңыз.",
+    "Viisi saman lomakkeen asettelua. Tietoja ei tallenneta eikä lähetetä. Käytä kuvitteellisia tietoja."
+  ],
+  "regLayouta": [
+    "Classic",
+    "Классикалық",
+    "Klassinen"
+  ],
+  "regLayoutb": [
+    "Cards",
+    "Карточкалар",
+    "Kortit"
+  ],
+  "regLayoutc": [
+    "Step by step",
+    "Қадам бойынша",
+    "Vaiheittain"
+  ],
+  "regLayoutd": [
+    "Technical sheet",
+    "Техкарта",
+    "Tekninen lomake"
+  ],
+  "regLayoute": [
+    "Dark",
+    "Қараңғы",
+    "Tumma"
+  ],
+  "regTitle": [
+    "Assessment registration",
+    "Сынаққа тіркелу",
+    "Ilmoittautuminen arviointiin"
+  ],
+  "regIntro": [
+    "Complete the international project participant form.",
+    "Халықаралық жоба қатысушысының сауалнамасын толтырыңыз.",
+    "Täytä kansainvälisen hankkeen osallistujalomake."
+  ],
+  "regRequired": [
+    "Required fields",
+    "Міндетті өрістер",
+    "Pakolliset kentät"
+  ],
+  "regDemoOnly": [
+    "Demo, no submission",
+    "Демо, жіберілмейді",
+    "Demo, ei lähetystä"
+  ],
+  "regBack": [
+    "Back",
+    "Артқа",
+    "Takaisin"
+  ],
+  "regNext": [
+    "Next",
+    "Келесі",
+    "Seuraava"
+  ],
+  "regSubmit": [
+    "Register",
+    "Тіркелу",
+    "Ilmoittaudu"
+  ]
+});
 const dynamic = {
   title: ['FINDAR — Центр оценки и подготовки сварщиков', 'FINDAR — Welder assessment and training centre', 'FINDAR — Дәнекерлеушілерді бағалау және даярлау орталығы', 'FINDAR — Hitsaajien arviointi- ja koulutuskeskus'],
   process135: ['MAG, сплошная проволока', 'MAG, solid wire', 'MAG, тұтас сым', 'MAG, umpilanka'],
@@ -764,3 +936,19 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
   if ('ResizeObserver' in window) new ResizeObserver(sync).observe(track); else window.addEventListener('resize',sync);
   sync();
 });
+
+// Review-only registration concepts: no storage, no network, no submission.
+(() => {
+ const panel=document.querySelector('#reg-demo-form');if(!panel)return;
+ const controls=[...document.querySelectorAll('[data-reg-layout]')];
+ const groups=[...panel.querySelectorAll('[data-reg-step]')];const progress=panel.querySelector('.reg-stepbar');const back=panel.querySelector('.reg-back');const next=panel.querySelector('.reg-next');const submit=panel.querySelector('.reg-submit');const status=panel.querySelector('.reg-status');const processes=[...panel.querySelectorAll('[name=process]')];let step=0;
+ const msg={ru:['Выберите хотя бы один метод сварки.','Проверка пройдена. Это макет; данные не отправлены.'],en:['Select at least one welding process.','Validation passed. This is a mock-up; no data was sent.'],kk:['Кемінде бір дәнекерлеу әдісін таңдаңыз.','Тексеру сәтті. Бұл макет; деректер жіберілмеді.'],fi:['Valitse vähintään yksi hitsausprosessi.','Tarkistus onnistui. Tämä on luonnos; tietoja ei lähetetty.']};
+ const words=()=>msg[document.documentElement.lang]||msg.ru;
+ function validate(group){const fields=[...group.querySelectorAll('input')];if(group.contains(processes[0]))processes[0].setCustomValidity(processes.some(i=>i.checked)?'':words()[0]);for(const field of fields){if(!field.checkValidity()){field.reportValidity();return false}}return true}
+ function render(){const wizard=panel.dataset.layout==='c';groups.forEach((g,i)=>g.hidden=wizard&&i!==step);progress.hidden=!wizard;progress.querySelector('progress').value=step+1;[...progress.querySelectorAll('div span')].forEach((el,i)=>el.classList.toggle('current',i===step));back.hidden=!wizard||step===0;next.hidden=!wizard||step===2;submit.hidden=wizard&&step!==2;status.textContent=''}
+ controls.forEach(b=>b.addEventListener('click',()=>{controls.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));panel.dataset.layout=b.dataset.regLayout;step=0;render()}));
+ processes.forEach(p=>p.addEventListener('change',()=>processes[0].setCustomValidity('')));
+ back.addEventListener('click',()=>{step=Math.max(0,step-1);render()});next.addEventListener('click',()=>{if(validate(groups[step])){step=Math.min(2,step+1);render();groups[step].querySelector('input')?.focus({preventScroll:true})}});
+ panel.addEventListener('submit',e=>{e.preventDefault();if(panel.dataset.layout==='c'){for(let i=0;i<groups.length;i++){step=i;render();if(!validate(groups[i]))return}}else for(const g of groups)if(!validate(g))return;status.textContent=words()[1]});
+ document.querySelector('#reg-demo-code').textContent=window.getFindarParticipantCode();render();
+})();
