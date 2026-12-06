@@ -508,6 +508,235 @@ Object.assign(strings, {
   ]
 });
 
+Object.assign(strings, {
+  "regYes": [
+    "Yes",
+    "Иә",
+    "Kyllä"
+  ],
+  "regNo": [
+    "No",
+    "Жоқ",
+    "Ei"
+  ],
+  "regGroupContact": [
+    "Contact details",
+    "Жеке деректер",
+    "Yhteystiedot"
+  ],
+  "regName": [
+    "Full name",
+    "Т.А.Ә.",
+    "Koko nimi"
+  ],
+  "regEmail": [
+    "Email",
+    "Электрондық пошта",
+    "Sähköposti"
+  ],
+  "regGroupSkills": [
+    "Professional skills",
+    "Кәсіби дағдылар",
+    "Ammattitaito"
+  ],
+  "regMethods": [
+    "MIG/MAG welding processes",
+    "MIG/MAG дәнекерлеу әдістері",
+    "MIG/MAG-hitsausprosessit"
+  ],
+  "regSolid": [
+    "Solid wire",
+    "Тұтас сым",
+    "Umpilanka"
+  ],
+  "regFlux": [
+    "Flux-cored wire",
+    "Ұнтақты сым",
+    "Täytelanka"
+  ],
+  "regMulti": [
+    "Select one or both processes.",
+    "Екі әдісті де таңдауға болады.",
+    "Voit valita molemmat prosessit."
+  ],
+  "regGouging": [
+    "Gouging experience",
+    "Доғалық жону тәжірибесі",
+    "Talttauskokemus"
+  ],
+  "regYears": [
+    "Welding experience, years",
+    "Дәнекерлеуші тәжірибесі, жыл",
+    "Hitsauskokemus, vuotta"
+  ],
+  "regEmployer": [
+    "Most recent employer",
+    "Соңғы жұмыс орны",
+    "Viimeisin työnantaja"
+  ],
+  "regGroupExtra": [
+    "Additional details",
+    "Қосымша мәліметтер",
+    "Lisätiedot"
+  ],
+  "regLicense": [
+    "Driving licence",
+    "Жүргізуші куәлігі",
+    "Ajokortti"
+  ],
+  "regPrivate": [
+    "Family details are for discussing relocation support only, not selection. Optional in this mock-up.",
+    "Отбасы туралы мәліметтер тек бейімделуді талқылауға арналған, іріктеуге емес. Макетте міндетті емес.",
+    "Perhetiedot ovat vain muuttoon liittyvän tuen keskustelua varten, eivät valintaa. Luonnoksessa vapaaehtoisia."
+  ],
+  "regMarital": [
+    "Marital status",
+    "Отбасы жағдайы",
+    "Siviilisääty"
+  ],
+  "regSingle": [
+    "Single",
+    "Некеде емес",
+    "Naimaton"
+  ],
+  "regMarried": [
+    "Married",
+    "Некеде",
+    "Naimisissa"
+  ],
+  "regChildren": [
+    "Children",
+    "Балалары бар",
+    "Lapsia"
+  ],
+  "regPreviewTitle": [
+    "Choose a registration layout",
+    "Тіркелу дизайнын таңдаңыз",
+    "Valitse ilmoittautumislomakkeen asettelu"
+  ],
+  "regPreviewHint": [
+    "Five layouts of the same form. No data is stored or sent. Use fictional details.",
+    "Бір пішіннің бес нұсқасы. Деректер сақталмайды және жіберілмейді. Ойдан шығарылған деректерді қолданыңыз.",
+    "Viisi saman lomakkeen asettelua. Tietoja ei tallenneta eikä lähetetä. Käytä kuvitteellisia tietoja."
+  ],
+  "regLayouta": [
+    "Classic",
+    "Классикалық",
+    "Klassinen"
+  ],
+  "regLayoutb": [
+    "Cards",
+    "Карточкалар",
+    "Kortit"
+  ],
+  "regLayoutc": [
+    "Step by step",
+    "Қадам бойынша",
+    "Vaiheittain"
+  ],
+  "regLayoutd": [
+    "Technical sheet",
+    "Техкарта",
+    "Tekninen lomake"
+  ],
+  "regLayoute": [
+    "Dark",
+    "Қараңғы",
+    "Tumma"
+  ],
+  "regTitle": [
+    "Assessment registration",
+    "Сынаққа тіркелу",
+    "Ilmoittautuminen arviointiin"
+  ],
+  "regIntro": [
+    "Complete the international project participant form.",
+    "Халықаралық жоба қатысушысының сауалнамасын толтырыңыз.",
+    "Täytä kansainvälisen hankkeen osallistujalomake."
+  ],
+  "regRequired": [
+    "Required fields",
+    "Міндетті өрістер",
+    "Pakolliset kentät"
+  ],
+  "regDemoOnly": [
+    "Demo, no submission",
+    "Демо, жіберілмейді",
+    "Demo, ei lähetystä"
+  ],
+  "regBack": [
+    "Back",
+    "Артқа",
+    "Takaisin"
+  ],
+  "regNext": [
+    "Next",
+    "Келесі",
+    "Seuraava"
+  ],
+  "regSubmit": [
+    "Register",
+    "Тіркелу",
+    "Ilmoittaudu"
+  ]
+});
+Object.assign(strings, {
+  "regStepWord": [
+    "Step",
+    "Қадам",
+    "Vaihe"
+  ],
+  "regProgress": [
+    "Registration progress",
+    "Тіркелу барысы",
+    "Ilmoittautumisen eteneminen"
+  ],
+  "regFamilyLater": [
+    "Marital status and children are discussed separately during relocation support after successful selection. These details are not part of the application.",
+    "Отбасы жағдайы мен балалар туралы мәліметтер іріктеуден сәтті өткеннен кейін бейімделу кезеңінде бөлек талқыланады. Бұл деректер өтінімге кірмейді.",
+    "Siviilisääty ja lapset käsitellään erikseen muuttoon liittyvässä perehdytyksessä valinnan jälkeen. Tiedot eivät kuulu hakemukseen."
+  ],
+  "regReviewTitle": [
+    "Review your application",
+    "Өтінімді тексеріңіз",
+    "Tarkista hakemus"
+  ],
+  "regPrivacy": [
+    "The site does not store the entered details. The button opens WhatsApp with a prepared message. It is sent only after you confirm in WhatsApp.",
+    "Сайт енгізілген деректерді сақтамайды. Батырма дайын хабарламасы бар WhatsApp-ты ашады. Хабарлама WhatsApp-та растағаннан кейін ғана жіберіледі.",
+    "Sivusto ei tallenna syötettyjä tietoja. Painike avaa WhatsAppin valmiilla viestillä. Viesti lähetetään vasta, kun vahvistat sen WhatsAppissa."
+  ],
+  "regMethods": [
+    "MAG welding processes",
+    "MAG дәнекерлеу әдістері",
+    "MAG-hitsausprosessit"
+  ],
+  "regIntro": [
+    "Complete the participant form for the FINDAR and CC MASTERS international project.",
+    "FINDAR және CC MASTERS халықаралық жобасының қатысушы сауалнамасын толтырыңыз.",
+    "Täytä FINDARin ja CC MASTERSin kansainvälisen hankkeen osallistujalomake."
+  ],
+  "regGroupExtra": [
+    "Additional details",
+    "Қосымша мәліметтер",
+    "Lisätiedot"
+  ],
+  "regSubmit": [
+    "Open application in WhatsApp",
+    "Өтінімді WhatsApp-та ашу",
+    "Avaa hakemus WhatsAppissa"
+  ],
+  "regNoScript": [
+    "Enable JavaScript for step-by-step registration. You can also contact the centre using WhatsApp above.",
+    "Қадамдық тіркелу үшін JavaScript-ті қосыңыз. Жоғарыдағы WhatsApp арқылы орталықпен байланысуға болады.",
+    "Ota JavaScript käyttöön vaiheittaista ilmoittautumista varten. Voit myös ottaa yhteyttä yllä olevan WhatsApp-linkin kautta."
+  ],
+  "regStart": [
+    "Register for assessment",
+    "Сынаққа жазылу",
+    "Ilmoittaudu arviointiin"
+  ]
+});
 const dynamic = {
   title: ['FINDAR — Центр оценки и подготовки сварщиков', 'FINDAR — Welder assessment and training centre', 'FINDAR — Дәнекерлеушілерді бағалау және даярлау орталығы', 'FINDAR — Hitsaajien arviointi- ja koulutuskeskus'],
   process135: ['MAG, сплошная проволока', 'MAG, solid wire', 'MAG, тұтас сым', 'MAG, umpilanka'],
@@ -764,3 +993,40 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
   if ('ResizeObserver' in window) new ResizeObserver(sync).observe(track); else window.addEventListener('resize',sync);
   sync();
 });
+
+
+// Registration wizard. No form persistence or backend submission; explicit WhatsApp handoff.
+(() => {
+ const panel=document.querySelector('#registration-form'); if(!panel)return;
+ const groups=[...panel.querySelectorAll('[data-reg-step]')];
+ const progress=panel.querySelector('.reg-stepbar'), footer=panel.querySelector('.reg-footer');
+ const back=panel.querySelector('.reg-back'), next=panel.querySelector('.reg-next'), submit=panel.querySelector('.reg-submit');
+ const status=panel.querySelector('.reg-status'), summary=panel.querySelector('#registration-summary');
+ const processes=[...panel.querySelectorAll('[name=process]')];
+ const stepNumber=panel.querySelector('#registration-step-number');
+ let step=0;
+ const messages={
+ ru:{method:'Выберите хотя бы один метод сварки.',empty:'Заполните это поле.',title:'Заявка на тестирование FINDAR / CC MASTERS',sent:'WhatsApp откроется с готовой заявкой. Проверьте и отправьте сообщение.',labelTask:'Задание',labelCode:'Код участника',none:'—'},
+ en:{method:'Select at least one welding process.',empty:'Complete this field.',title:'FINDAR / CC MASTERS assessment application',sent:'WhatsApp will open with the prepared application. Review and send the message.',labelTask:'Task',labelCode:'Participant code',none:'—'},
+ kk:{method:'Кемінде бір дәнекерлеу әдісін таңдаңыз.',empty:'Бұл өрісті толтырыңыз.',title:'FINDAR / CC MASTERS сынағына өтінім',sent:'WhatsApp дайын өтініммен ашылады. Хабарламаны тексеріп, жіберіңіз.',labelTask:'Тапсырма',labelCode:'Қатысушы коды',none:'—'},
+ fi:{method:'Valitse vähintään yksi hitsausprosessi.',empty:'Täytä tämä kenttä.',title:'FINDAR / CC MASTERS – hakemus arviointiin',sent:'WhatsApp avautuu valmiilla hakemuksella. Tarkista ja lähetä viesti.',labelTask:'Tehtävä',labelCode:'Osallistujakoodi',none:'—'}};
+ const words=()=>messages[document.documentElement.lang]||messages.ru;
+ const val=(name)=>{const field=panel.elements.namedItem(name);return String(field?.value||'').trim()};
+ const choice=(name)=>val(name)==='yes'?text('regYes'):val(name)==='no'?text('regNo'):words().none;
+ function pairs(){return [[text('regName'),val('fullname')],[text('regEmail'),val('email')],[text('regMethods'),processes.filter(p=>p.checked).map(p=>p.value).join(' / ')],[text('regGouging'),choice('gouging')],[text('regYears'),val('years')],[text('regEmployer'),val('employer')],[text('regLicense'),choice('license')],[words().labelTask,codeLabel()],[words().labelCode,window.getFindarParticipantCode()]]}
+ function review(){summary.replaceChildren();for(const [key,value] of pairs()){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=value||words().none;summary.append(dt,dd)}}
+ function validate(group){const fields=[...group.querySelectorAll('input')];if(group.contains(processes[0]))processes[0].setCustomValidity(processes.some(i=>i.checked)?'':words().method);for(const field of fields){if(field.type==='text')field.setCustomValidity(field.value.trim()?'':words().empty);if(!field.checkValidity()){field.reportValidity();return false}}return true}
+ function render(moveFocus=false){groups.forEach((g,i)=>g.hidden=i!==step);progress.hidden=false;progress.querySelector('progress').value=step+1;stepNumber.textContent=step+1;[...progress.querySelectorAll('div span')].forEach((el,i)=>{el.classList.toggle('current',i===step);if(i===step)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current')});back.hidden=step===0;next.hidden=step===2;submit.hidden=step!==2;submit.disabled=step!==2;status.textContent='';if(step===2)review();if(moveFocus){groups[step].querySelector('h4')?.focus({preventScroll:true});progress.scrollIntoView({behavior:'auto',block:'nearest'})}}
+ panel.addEventListener('input',e=>{if(e.target instanceof HTMLInputElement)e.target.setCustomValidity('');if(step===2)review()});
+ processes.forEach(p=>p.addEventListener('change',()=>processes[0].setCustomValidity('')));
+ panel.addEventListener('change',()=>{if(step===2)review()});
+ back.addEventListener('click',()=>{step=Math.max(0,step-1);render(true)});
+ const advance=()=>{if(validate(groups[step])){step=Math.min(2,step+1);render(true)}};
+ next.addEventListener('click',advance);
+ panel.addEventListener('submit',e=>{e.preventDefault();if(step<2){advance();return}for(let i=0;i<groups.length;i++){if(i!==step){groups[step].hidden=true;groups[i].hidden=false}if(!validate(groups[i])){step=i;render();groups[i].querySelector(':invalid')?.reportValidity();return}if(i!==step){groups[i].hidden=true;groups[step].hidden=false}}review();const message=words().title+'\n\n'+pairs().map(([k,v])=>k+': '+v).join('\n');status.textContent=words().sent;window.location.assign('https://wa.me/77017170111?text='+encodeURIComponent(message))});
+ document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>{processes[0].setCustomValidity('');if(step===2)review()}));
+ document.querySelector('#task-controls')?.addEventListener('change',()=>{if(step===2)review()});
+ window.addEventListener('popstate',()=>{if(step===2)review()});
+ document.querySelector('#registration-code').textContent=window.getFindarParticipantCode();
+ panel.querySelector('.reg-groups').hidden=false;footer.hidden=false;render();
+})();
