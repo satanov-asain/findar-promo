@@ -737,6 +737,53 @@ Object.assign(strings, {
     "Ilmoittaudu arviointiin"
   ]
 });
+Object.assign(strings, {
+  "newContactTitle": [
+    "Register for assessment",
+    "Сынаққа жазылу",
+    "Ilmoittaudu arviointiin"
+  ],
+  "newContactIntro": [
+    "Complete the form in three steps. Your participant code and selected task will automatically be included in the prepared message to FINDAR.",
+    "Сауалнаманы үш қадамда толтырыңыз. Қатысушы коды мен таңдалған тапсырма FINDAR-ға арналған дайын хабарламаға автоматты түрде қосылады.",
+    "Täytä lomake kolmessa vaiheessa. Osallistujakoodi ja valittu tehtävä lisätään automaattisesti FINDARille osoitettuun viestiin."
+  ],
+  "regGeneralContact": [
+    "Other questions — contact FINDAR",
+    "Басқа сұрақтар — FINDAR-мен байланысу",
+    "Muut kysymykset — ota yhteyttä FINDARiin"
+  ],
+  "regSubmit": [
+    "Continue to WhatsApp",
+    "WhatsApp-қа өту",
+    "Siirry WhatsAppiin"
+  ],
+  "regReviewTitle": [
+    "Your WhatsApp application",
+    "WhatsApp-тағы өтініміңіз",
+    "Hakemuksesi WhatsAppissa"
+  ],
+  "regIntro": [
+    "Complete your application for the FINDAR and CC MASTERS international project.",
+    "FINDAR және CC MASTERS халықаралық жобасының қатысушы сауалнамасын толтырыңыз.",
+    "Täytä FINDARin ja CC MASTERSin kansainvälisen hankkeen hakemus."
+  ],
+  "regPrivacy": [
+    "Review the message. After opening WhatsApp, tap Send. The site does not store your application or send the message automatically.",
+    "Хабарламаны тексеріңіз. WhatsApp ашылған соң «Жіберу» батырмасын басыңыз. Сайт өтінімді сақтамайды және хабарламаны өзі жібермейді.",
+    "Tarkista viesti. Avaa WhatsApp ja paina Lähetä. Sivusto ei tallenna hakemusta eikä lähetä viestiä automaattisesti."
+  ],
+  "regNoScript": [
+    "Enable JavaScript to register. For other questions, use the WhatsApp link above.",
+    "Тіркелу үшін JavaScript-ті қосыңыз. Басқа сұрақтар үшін жоғарыдағы WhatsApp сілтемесін пайдаланыңыз.",
+    "Ota JavaScript käyttöön ilmoittautumista varten. Muissa kysymyksissä käytä yllä olevaa WhatsApp-linkkiä."
+  ],
+  "taskAction": [
+    "Register with this task",
+    "Осы тапсырмамен тіркелу",
+    "Ilmoittaudu tällä tehtävällä"
+  ]
+});
 const dynamic = {
   title: ['FINDAR — Центр оценки и подготовки сварщиков', 'FINDAR — Welder assessment and training centre', 'FINDAR — Дәнекерлеушілерді бағалау және даярлау орталығы', 'FINDAR — Hitsaajien arviointi- ja koulutuskeskus'],
   process135: ['MAG, сплошная проволока', 'MAG, solid wire', 'MAG, тұтас сым', 'MAG, umpilanka'],
@@ -835,9 +882,6 @@ function updateBrief() {
   });
   form.elements.method.value = state.method;
   form.elements.joint.value = state.joint;
-  document.querySelector('#whatsapp').href = 'https://wa.me/77017170111?text=' + encodeURIComponent(
-    text('message') + '\n' + text('contactSelection') + ': ' + codeLabel() + '\n' + text('contactCode') + ': ' + code
-  );
   const current = document.querySelector('#task-picture');
   if (renderedSheet === state.method + '-' + state.joint) {
     current.alt = text('diagramAlt') + ' ' + codeLabel();
@@ -947,21 +991,7 @@ async function copyLink() {
   }
 }
 
-async function copyParticipantCode() {
-  const status = document.querySelector('#code-status');
-  try {
-    await navigator.clipboard.writeText(code);
-    status.textContent = text('codeDone');
-  } catch {
-    status.textContent = text('codeManual');
-  }
-}
-
 document.querySelector('#copy-link').addEventListener('click', copyLink);
-document.querySelector('#copy-code').addEventListener('click', copyParticipantCode);
-document.querySelector('#participant-code').textContent = code;
-document.querySelector('#participant').hidden = false;
-document.querySelector('#contact-dynamic').hidden = false;
 
 if ('IntersectionObserver' in window) {
   const marks = new IntersectionObserver(entries => {
@@ -995,38 +1025,53 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
 });
 
 
-// Registration wizard. No form persistence or backend submission; explicit WhatsApp handoff.
+// Single registration wizard and international WhatsApp template (variant 03).
 (() => {
- const panel=document.querySelector('#registration-form'); if(!panel)return;
- const groups=[...panel.querySelectorAll('[data-reg-step]')];
- const progress=panel.querySelector('.reg-stepbar'), footer=panel.querySelector('.reg-footer');
- const back=panel.querySelector('.reg-back'), next=panel.querySelector('.reg-next'), submit=panel.querySelector('.reg-submit');
- const status=panel.querySelector('.reg-status'), summary=panel.querySelector('#registration-summary');
- const processes=[...panel.querySelectorAll('[name=process]')];
- const stepNumber=panel.querySelector('#registration-step-number');
+ const panel=document.querySelector('#registration-form');if(!panel)return;
+ const groups=[...panel.querySelectorAll('[data-reg-step]')],progress=panel.querySelector('.reg-stepbar'),footer=panel.querySelector('.reg-footer');
+ const back=panel.querySelector('.reg-back'),next=panel.querySelector('.reg-next'),submit=panel.querySelector('.reg-submit'),status=panel.querySelector('.reg-status'),summary=panel.querySelector('#registration-summary'),stamp=panel.querySelector('#registration-stamp'),processes=[...panel.querySelectorAll('[name=process]')],stepNumber=panel.querySelector('#registration-step-number');
  let step=0;
  const messages={
- ru:{method:'Выберите хотя бы один метод сварки.',empty:'Заполните это поле.',title:'Заявка на тестирование FINDAR / CC MASTERS',sent:'WhatsApp откроется с готовой заявкой. Проверьте и отправьте сообщение.',labelTask:'Задание',labelCode:'Код участника',none:'—'},
- en:{method:'Select at least one welding process.',empty:'Complete this field.',title:'FINDAR / CC MASTERS assessment application',sent:'WhatsApp will open with the prepared application. Review and send the message.',labelTask:'Task',labelCode:'Participant code',none:'—'},
- kk:{method:'Кемінде бір дәнекерлеу әдісін таңдаңыз.',empty:'Бұл өрісті толтырыңыз.',title:'FINDAR / CC MASTERS сынағына өтінім',sent:'WhatsApp дайын өтініммен ашылады. Хабарламаны тексеріп, жіберіңіз.',labelTask:'Тапсырма',labelCode:'Қатысушы коды',none:'—'},
- fi:{method:'Valitse vähintään yksi hitsausprosessi.',empty:'Täytä tämä kenttä.',title:'FINDAR / CC MASTERS – hakemus arviointiin',sent:'WhatsApp avautuu valmiilla hakemuksella. Tarkista ja lähetä viesti.',labelTask:'Tehtävä',labelCode:'Osallistujakoodi',none:'—'}};
+  ru:{method:'Выберите хотя бы один метод сварки.',empty:'Заполните это поле.',route:'🇰🇿 Казахстан — Финляндия 🇫🇮',intro:'Добрый день! Хочу пройти практическое испытание в рамках вашего международного проекта.',person:'👤 О кандидате',skills:'🛠 Квалификация и опыт',task:'📋 Выбранное задание',end:'Буду благодарен за информацию о следующих этапах.',sent:'Откроется WhatsApp. Проверьте и отправьте сообщение.',code:'Код участника',name:'ФИО',email:'Email',methods:'Методы сварки',years:'Опыт работы, лет',gouging:'Строжка (Gouging)',license:'Водительское удостоверение',employer:'Последнее место работы',none:'—'},
+  en:{method:'Select at least one welding process.',empty:'Complete this field.',route:'🇰🇿 Kazakhstan — Finland 🇫🇮',intro:'Hello! I would like to take a practical assessment as part of your international project.',person:'👤 About the candidate',skills:'🛠 Qualifications and experience',task:'📋 Selected task',end:'I would appreciate information about the next steps.',sent:'WhatsApp will open. Review and send the message.',code:'Participant code',name:'Full name',email:'Email',methods:'Welding processes',years:'Experience, years',gouging:'Gouging',license:'Driving licence',employer:'Most recent employer',none:'—'},
+  kk:{method:'Кемінде бір дәнекерлеу әдісін таңдаңыз.',empty:'Бұл өрісті толтырыңыз.',route:'🇰🇿 Қазақстан — Финляндия 🇫🇮',intro:'Сәлеметсіз бе! Халықаралық жобаңыз аясында практикалық сынақтан өткім келеді.',person:'👤 Үміткер туралы',skills:'🛠 Біліктілік және тәжірибе',task:'📋 Таңдалған тапсырма',end:'Келесі кезеңдер туралы ақпарат берсеңіз, алғысымды білдіремін.',sent:'WhatsApp ашылады. Хабарламаны тексеріп, жіберіңіз.',code:'Қатысушы коды',name:'Т.А.Ә.',email:'Email',methods:'Дәнекерлеу әдістері',years:'Тәжірибе, жыл',gouging:'Доғалық жону (Gouging)',license:'Жүргізуші куәлігі',employer:'Соңғы жұмыс орны',none:'—'},
+  fi:{method:'Valitse vähintään yksi hitsausprosessi.',empty:'Täytä tämä kenttä.',route:'🇰🇿 Kazakstan — Suomi 🇫🇮',intro:'Hei! Haluaisin osallistua kansainvälisen hankkeenne käytännön arviointiin.',person:'👤 Hakijan tiedot',skills:'🛠 Pätevyys ja kokemus',task:'📋 Valittu tehtävä',end:'Olisin kiitollinen tiedosta seuraavista vaiheista.',sent:'WhatsApp avautuu. Tarkista ja lähetä viesti.',code:'Osallistujakoodi',name:'Koko nimi',email:'Email',methods:'Hitsausprosessit',years:'Kokemus, vuotta',gouging:'Talttaus (Gouging)',license:'Ajokortti',employer:'Viimeisin työnantaja',none:'—'}
+ };
  const words=()=>messages[document.documentElement.lang]||messages.ru;
- const val=(name)=>{const field=panel.elements.namedItem(name);return String(field?.value||'').trim()};
- const choice=(name)=>val(name)==='yes'?text('regYes'):val(name)==='no'?text('regNo'):words().none;
- function pairs(){return [[text('regName'),val('fullname')],[text('regEmail'),val('email')],[text('regMethods'),processes.filter(p=>p.checked).map(p=>p.value).join(' / ')],[text('regGouging'),choice('gouging')],[text('regYears'),val('years')],[text('regEmployer'),val('employer')],[text('regLicense'),choice('license')],[words().labelTask,codeLabel()],[words().labelCode,window.getFindarParticipantCode()]]}
- function review(){summary.replaceChildren();for(const [key,value] of pairs()){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=value||words().none;summary.append(dt,dd)}}
- function validate(group){const fields=[...group.querySelectorAll('input')];if(group.contains(processes[0]))processes[0].setCustomValidity(processes.some(i=>i.checked)?'':words().method);for(const field of fields){if(field.type==='text')field.setCustomValidity(field.value.trim()?'':words().empty);if(!field.checkValidity()){field.reportValidity();return false}}return true}
- function render(moveFocus=false){groups.forEach((g,i)=>g.hidden=i!==step);progress.hidden=false;progress.querySelector('progress').value=step+1;stepNumber.textContent=step+1;[...progress.querySelectorAll('div span')].forEach((el,i)=>{el.classList.toggle('current',i===step);if(i===step)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current')});back.hidden=step===0;next.hidden=step===2;submit.hidden=step!==2;submit.disabled=step!==2;status.textContent='';if(step===2)review();if(moveFocus){groups[step].querySelector('h4')?.focus({preventScroll:true});progress.scrollIntoView({behavior:'auto',block:'nearest'})}}
+ const val=name=>String(panel.elements.namedItem(name)?.value??'').trim().replace(/\s+/g,' ');
+ const choice=name=>val(name)==='yes'?text('regYes'):val(name)==='no'?text('regNo'):words().none;
+ function lines(){
+  const w=words();const field=(label,value)=>[false,label+': '+(value||w.none)];
+  const methods=processes.filter(p=>p.checked).map(p=>p.value).join(', ');
+  return [[true,'FINDAR • CC MASTERS'],[false,w.route],[false,''],[false,w.intro],[false,''],[true,'🔖 '+w.code+': '+code],[false,''],[true,w.person],field(w.name,val('fullname')),field(w.email,val('email')),[false,''],[true,w.skills],field(w.methods,methods?'MAG '+methods:''),field(w.years,val('years')),field(w.gouging,choice('gouging')),field(w.license,choice('license')),field(w.employer,val('employer')),[false,''],[true,w.task],[true,codeLabel()],[false,text(state.joint==='bw'?'jointBw':'jointFw')+' · '+text('stripPosition')],[false,''],[false,w.end]];
+ }
+ function message(){return lines().map(([bold,line])=>bold?'*'+line+'*':line).join('\n')}
+ function review(){summary.replaceChildren();for(const [bold,line] of lines()){const el=document.createElement(bold?'strong':'span');el.textContent=line||'\u00a0';summary.append(el)}}
+ function invalidField(group){
+  if(group.contains(processes[0]))processes[0].setCustomValidity(processes.some(i=>i.checked)?'':words().method);
+  for(const field of group.querySelectorAll('input')){if(field.type==='text')field.setCustomValidity(field.value.trim()?'':words().empty);if(!field.checkValidity())return field}return null;
+ }
+ function validate(group){const invalid=invalidField(group);if(!invalid)return true;invalid.reportValidity();return false}
+ function render(moveFocus=false){
+  groups.forEach((g,i)=>g.hidden=i!==step);progress.hidden=false;progress.querySelector('progress').value=step+1;stepNumber.textContent=step+1;
+  [...progress.querySelectorAll('div span')].forEach((el,i)=>{el.classList.toggle('current',i===step);if(i===step)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current')});
+  stamp.hidden=step===2;back.hidden=step===0;next.hidden=step===2;submit.hidden=step!==2;submit.disabled=step!==2;status.textContent='';
+  if(step===2)review();if(moveFocus){groups[step].querySelector('h4')?.focus({preventScroll:true});progress.scrollIntoView({behavior:'auto',block:'nearest'})}
+ }
  panel.addEventListener('input',e=>{if(e.target instanceof HTMLInputElement)e.target.setCustomValidity('');if(step===2)review()});
  processes.forEach(p=>p.addEventListener('change',()=>processes[0].setCustomValidity('')));
  panel.addEventListener('change',()=>{if(step===2)review()});
  back.addEventListener('click',()=>{step=Math.max(0,step-1);render(true)});
  const advance=()=>{if(validate(groups[step])){step=Math.min(2,step+1);render(true)}};
  next.addEventListener('click',advance);
- panel.addEventListener('submit',e=>{e.preventDefault();if(step<2){advance();return}for(let i=0;i<groups.length;i++){if(i!==step){groups[step].hidden=true;groups[i].hidden=false}if(!validate(groups[i])){step=i;render();groups[i].querySelector(':invalid')?.reportValidity();return}if(i!==step){groups[i].hidden=true;groups[step].hidden=false}}review();const message=words().title+'\n\n'+pairs().map(([k,v])=>k+': '+v).join('\n');status.textContent=words().sent;window.location.assign('https://wa.me/77017170111?text='+encodeURIComponent(message))});
+ panel.addEventListener('submit',e=>{
+  e.preventDefault();if(step<2){advance();return}
+  for(let i=0;i<groups.length;i++){const invalid=invalidField(groups[i]);if(invalid){step=i;render(true);invalid.reportValidity();return}}
+  review();status.textContent=words().sent;window.location.assign('https://wa.me/77017170111?text='+encodeURIComponent(message()));
+ });
  document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>{processes[0].setCustomValidity('');if(step===2)review()}));
  document.querySelector('#task-controls')?.addEventListener('change',()=>{if(step===2)review()});
  window.addEventListener('popstate',()=>{if(step===2)review()});
- document.querySelector('#registration-code').textContent=window.getFindarParticipantCode();
+ document.querySelector('#registration-code').textContent=code;
  panel.querySelector('.reg-groups').hidden=false;footer.hidden=false;render();
 })();

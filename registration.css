@@ -65,3 +65,16 @@
 .reg-noscript{color:#314963;font-size:15px;line-height:1.5}
 @media(max-width:720px){.registration-contact-actions{flex-direction:column;align-items:stretch}.registration-contact-actions .button{width:100%}.reg-panel-heading{grid-template-columns:1fr;gap:12px}.reg-stamp{grid-template-columns:1fr auto;align-items:center}.reg-stamp b{text-align:right}.reg-panel-heading h3{font-size:30px}.reg-footer,.reg-actions{width:100%}.reg-actions button{flex:1;padding-inline:12px}.reg-option{padding:10px 9px}.reg-option.method small{font-size:12px}.reg-review dl{font-size:13px}.reg-stepbar>div{font-size:11px}}
 @media(max-width:360px){.reg-panel{padding:12px}.reg-options{gap:5px}.reg-panel-heading h3{font-size:26px}}
+
+/* Unified registration entry point and WhatsApp message preview. */
+.registration-contact-head{max-width:830px}
+.registration-contact-head .contact-intro{max-width:66ch;margin:13px 0}
+.reg-general-link{color:#c5d9ef;font-size:14px;text-underline-offset:4px;display:inline-block;padding:5px 0}
+.registration{margin-top:22px}
+.reg-panel-heading:has(.reg-stamp[hidden]){grid-template-columns:minmax(0,1fr)}
+.reg-message-preview{display:grid;gap:1px;background:#e6f4de;border:1px solid #c7ddbf;border-radius:10px;padding:15px;color:#172d20;font-size:15px;line-height:1.35;margin-bottom:13px;overflow-wrap:anywhere}
+.reg-message-preview strong,.reg-message-preview span{display:block}
+.reg-message-preview strong{font-weight:700}
+.reg-review{background:#edf3fa}
+.reg-submit{background:#173e94}
+@media(max-width:720px){.registration{margin-top:18px}.reg-message-preview{font-size:14px;padding:12px}.registration-contact-head h2{font-size:clamp(31px,8vw,43px)}}
