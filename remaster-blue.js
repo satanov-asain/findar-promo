@@ -501,21 +501,6 @@ Object.assign(strings, {
     "Ауа-доғалық жону → бетті дайындау → капиллярлық бақылау (PT) → белгілер мен себептерді талдау",
     "Hiilikaaritalttaus → pinnan valmistelu → tunkeumanestetarkastus (PT) → näyttämien ja syiden arviointi"
   ],
-  "previewMissing": [
-    "The selected image package is not yet on the server. Load the preview package below to view it locally.",
-    "Таңдалған суреттер жинағы серверде әлі жоқ. Жергілікті көру үшін төмендегі жинақты жүктеңіз.",
-    "Valittu kuvapaketti ei ole vielä palvelimella. Lataa alla oleva esikatselupaketti paikallista tarkastelua varten."
-  ],
-  "previewLoad": [
-    "Load preview images (ZIP)",
-    "Алдын ала қарау суреттерін жүктеу (ZIP)",
-    "Lataa esikatselukuvat (ZIP)"
-  ],
-  "previewError": [
-    "Could not read the image package. Select the supplied FINDAR gallery ZIP.",
-    "Суреттер жинағын оқу мүмкін болмады. Берілген FINDAR ZIP жинағын таңдаңыз.",
-    "Kuvapakettia ei voitu lukea. Valitse toimitettu FINDAR ZIP -paketti."
-  ],
   "galleryNote": [
     "Illustrative materials, including generated images and external references. Visual appearance alone does not establish acceptance or confirm the welding process.",
     "Танысуға арналған материалдар, оның ішінде жасанды түрде жасалған суреттер мен сыртқы үлгілер. Сыртқы көрініс қабылдау критерийлеріне сәйкестікті немесе дәнекерлеу әдісін өздігінен растамайды.",
@@ -760,19 +745,13 @@ updateCopy();
 updateBrief();
 updateIllustration();
 
-// Native scrolling, with a local ZIP preview fallback only until gallery assets are published.
-const selectedGalleries = [...document.querySelectorAll('[data-gallery]')];
-const imageNodes = selectedGalleries.flatMap(g => [...g.querySelectorAll('[data-gallery-src]')]);
-const previewImport = document.querySelector('#gallery-preview-import');
-const previewFile = document.querySelector('#gallery-preview-file');
-const previewStatus = document.querySelector('#gallery-preview-status');
-let localUrls = [];
-function initGallery(gallery) {
+// Native horizontal galleries, independent of the task selector.
+document.querySelectorAll('[data-gallery]').forEach(gallery => {
   const track = gallery.querySelector('.five-gallery-track');
   const controls = gallery.querySelector('.five-gallery-controls');
   const buttons = [...controls.querySelectorAll('button')];
+  controls.hidden = false;
   const sync = () => {
-    controls.hidden = track.hidden;
     buttons[0].disabled = track.scrollLeft <= 2;
     buttons[1].disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
   };
@@ -782,46 +761,6 @@ function initGallery(gallery) {
     track.scrollBy({left:Number(button.dataset.galleryStep)*(card.getBoundingClientRect().width+gap),behavior:reducedMotion.matches?'auto':'smooth'});
   }));
   track.addEventListener('scroll',sync,{passive:true});
-  if ('ResizeObserver' in window) new ResizeObserver(sync).observe(track);
-  gallery.refreshGallery = sync;
-}
-selectedGalleries.forEach(initGallery);
-function showGalleryAssets(urls) {
-  imageNodes.forEach(img => { img.src = urls.get(img.dataset.gallerySrc) || img.dataset.gallerySrc; });
-  selectedGalleries.forEach(g => {g.querySelector('.five-gallery-track').hidden=false; g.refreshGallery();});
-  previewImport.hidden = true;
-}
-async function checkPublishedGallery() {
-  const probe = new Image();
-  probe.src = imageNodes[0].dataset.gallerySrc;
-  try { await probe.decode(); showGalleryAssets(new Map()); }
-  catch { previewImport.hidden = false; }
-}
-function readStoredZip(buffer) {
-  const view = new DataView(buffer), bytes = new Uint8Array(buffer), decoder = new TextDecoder(), entries = new Map();
-  let p=0;
-  while (p+30<=view.byteLength && view.getUint32(p,true)===0x04034b50) {
-    const flags=view.getUint16(p+6,true), compression=view.getUint16(p+8,true), size=view.getUint32(p+18,true);
-    const nameLen=view.getUint16(p+26,true), extraLen=view.getUint16(p+28,true);
-    if ((flags&8)||compression!==0) throw new Error('Unsupported ZIP format');
-    const start=p+30+nameLen+extraLen,end=start+size;
-    if (end>view.byteLength) throw new Error('Invalid ZIP');
-    const name=decoder.decode(bytes.slice(p+30,p+30+nameLen));
-    if (/^assets\/gallery\/(?:weld|practice)-\d{2}\.webp$/.test(name)) entries.set(name,bytes.slice(start,end));
-    p=end;
-  }
-  return entries;
-}
-previewFile.addEventListener('change', async () => {
-  const file=previewFile.files[0]; if(!file)return;
-  previewStatus.textContent='';
-  try {
-    if(file.size>20*1024*1024) throw new Error('Package too large');
-    const entries=readStoredZip(await file.arrayBuffer());
-    if(imageNodes.some(img=>!entries.has(img.dataset.gallerySrc))) throw new Error('Missing images');
-    const urls=new Map(); localUrls.forEach(URL.revokeObjectURL); localUrls=[];
-    entries.forEach((bytes,name)=>{const url=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));urls.set(name,url);localUrls.push(url);});
-    showGalleryAssets(urls);
-  }catch{previewStatus.textContent=text('previewError');previewFile.value='';}
+  if ('ResizeObserver' in window) new ResizeObserver(sync).observe(track); else window.addEventListener('resize',sync);
+  sync();
 });
-checkPublishedGallery();

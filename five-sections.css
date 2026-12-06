@@ -114,9 +114,4 @@ html{scroll-padding-top:92px}
 .five-practice-copy h3{font-size:clamp(23px,3vw,32px);line-height:1.15;margin:8px 0;}
 .five-practice-copy p{font-size:16px;line-height:1.55;color:#48627d;max-width:80ch;}
 .five-practice-copy .five-practice-flow{margin-top:12px;padding:12px 14px;border-left:3px solid #577aaf;background:#e5eef9;border-radius:4px;font-weight:700;font-size:14px;color:#173e94;}
-.gallery-preview-import{padding:14px;border:1px dashed #93a9c3;border-radius:8px;background:#f2f6fa;margin:8px 0 12px;display:grid;gap:8px;}
-.gallery-preview-import p{font-size:14px;color:#48627d;}
-.gallery-preview-import label{cursor:pointer;width:fit-content;}
-.gallery-preview-file{position:absolute;width:1px;height:1px;clip-path:inset(50%);}
-.gallery-preview-import:focus-within label{outline:2px solid #173e94;outline-offset:2px;}
 @media(max-width:720px){.five-training-grid{grid-template-columns:none;grid-auto-columns:88%;}.five-practice-section{padding:14px;}.five-practice-section .five-gallery-track{grid-auto-columns:90%;}.selected-gallery .five-gallery-track img{aspect-ratio:4/3;}}
