@@ -81,9 +81,9 @@ const strings = {
 
 Object.assign(strings, {
   "aboutKicker": [
-    "01 / About the centre",
-    "01 / Орталық туралы",
-    "01 / Tietoa keskuksesta"
+    "About the centre",
+    "Орталық туралы",
+    "Tietoa keskuksesta"
   ],
   "aboutTitle": [
     "Welder assessment and training centre",
@@ -156,9 +156,9 @@ Object.assign(strings, {
     "Tarkastusmenetelmät valitaan tehtävän vaatimusten mukaan."
   ],
   "projectKicker": [
-    "02 / International project",
-    "02 / Халықаралық жоба",
-    "02 / Kansainvälinen hanke"
+    "International project",
+    "Халықаралық жоба",
+    "Kansainvälinen hanke"
   ],
   "projectIntro": [
     "A joint project between FINDAR and Finnish partner CC MASTERS to select and assess welders against the technical requirements of manufacturers and prospective employers in Finland.",
@@ -216,9 +216,9 @@ Object.assign(strings, {
     "Koulutusohjelma"
   ],
   "trainingKicker": [
-    "04 / Practical training",
-    "04 / Практикалық даярлық",
-    "04 / Käytännön koulutus"
+    "Practical training",
+    "Практикалық даярлық",
+    "Käytännön koulutus"
   ],
   "trainingTitle": [
     "Training centre",
@@ -266,9 +266,9 @@ Object.assign(strings, {
     "Kysy koulutuksesta"
   ],
   "newTaskKicker": [
-    "03 / Practical assessment",
-    "03 / Практикалық сынақ",
-    "03 / Käytännön arviointi"
+    "Practical assessment",
+    "Практикалық сынақ",
+    "Käytännön arviointi"
   ],
   "newTaskTitle": [
     "Assessment work order",
@@ -286,9 +286,9 @@ Object.assign(strings, {
     "Simulaattori on tarkoitettu tutustumiseen. Tarkat parametrit ja hyväksymiskriteerit ilmoitetaan ennen arviointia."
   ],
   "newContactKicker": [
-    "05 / Contact and registration",
-    "05 / Байланыс және тіркелу",
-    "05 / Yhteystiedot ja ilmoittautuminen"
+    "Contact and registration",
+    "Байланыс және тіркелу",
+    "Yhteystiedot ja ilmoittautuminen"
   ],
   "newContactTitle": [
     "Contact us",
@@ -329,6 +329,159 @@ Object.assign(strings, {
     "Contact",
     "Байланыс",
     "Yhteys"
+  ]
+});
+
+Object.assign(strings, {
+  "aboutTitle": [
+    "Centre for welder assessment and professional development",
+    "Дәнекерлеушілердің кәсіби құзыреттерін бағалау және дамыту орталығы",
+    "Hitsaajien osaamisen arviointi- ja kehittämiskeskus"
+  ],
+  "aboutIntro": [
+    "FINDAR assesses welders’ practical skills and their work against international standards, technical documentation and manufacturers’ requirements. We combine practical assessments, weld quality inspection and professional training.",
+    "FINDAR дәнекерлеушілердің практикалық дағдыларын және жұмыс нәтижелерінің халықаралық стандарттарға, техникалық құжаттамаға және өндіріс талаптарына сәйкестігін бағалайды. Практикалық сынақтарды, дәнекерленген қосылыстар сапасын бақылауды және кәсіби даярлықты біріктіреміз.",
+    "FINDAR arvioi hitsaajien käytännön osaamista ja työn tulosten vastaavuutta kansainvälisiin standardeihin, teknisiin asiakirjoihin ja valmistajien vaatimuksiin. Yhdistämme käytännön kokeet, hitsien laaduntarkastuksen ja ammatillisen koulutuksen."
+  ],
+  "projectIntro": [
+    "FINDAR and CC MASTERS bring together expertise from Kazakhstan and Finland to assess welders’ readiness for Finnish manufacturing. Selection and assessments reflect manufacturers’ and prospective employers’ requirements. The project links skills assessment to further training and potential employment.",
+    "FINDAR мен CC MASTERS Қазақстан мен Финляндия тәжірибесін біріктіріп, дәнекерлеушілердің фин кәсіпорындарында жұмыс істеуге дайындығын бағалайды. Іріктеу мен сынақтар өндірушілер мен әлеуетті жұмыс берушілердің талаптарын ескереді. Жоба дағдыларды бағалауды әрі қарайғы даярлықпен және жұмысқа орналасу мүмкіндігімен байланыстырады.",
+    "FINDAR ja CC MASTERS yhdistävät Kazakstanin ja Suomen osaamista arvioidakseen hitsaajien valmiuksia työskennellä suomalaisissa yrityksissä. Valinta ja kokeet perustuvat valmistajien ja mahdollisten työnantajien vaatimuksiin. Hanke yhdistää osaamisen arvioinnin jatkokoulutukseen ja mahdolliseen työllistymiseen."
+  ],
+  "successTitle": [
+    "After passing the assessment",
+    "Сынақтан сәтті өткеннен кейін",
+    "Arvioinnin läpäisyn jälkeen"
+  ],
+  "taskIntroNew": [
+    "The practical assessment is the first selection stage of the FINDAR × CC MASTERS project. Candidates weld a joint to a work order; sample quality, compliance with technical requirements and practical skills are then evaluated. The project covers MAG processes 135 and 136 in position PF.",
+    "Практикалық сынақ — FINDAR × CC MASTERS халықаралық жобасына іріктеудің алғашқы кезеңі. Үміткер тапсырма бойынша қосылыс дәнекерлейді, содан кейін үлгі сапасы, техникалық талаптардың сақталуы және практикалық дағдылар бағаланады. Жоба PF қалпында MAG 135 және 136 әдістерін қамтиды.",
+    "Käytännön koe on FINDAR × CC MASTERS -hankkeen valinnan ensimmäinen vaihe. Ehdokas hitsaa liitoksen tehtävän mukaisesti, minkä jälkeen arvioidaan koekappaleen laatu, teknisten vaatimusten noudattaminen ja käytännön osaaminen. Hankkeessa käytetään MAG-prosesseja 135 ja 136 PF-asennossa."
+  ],
+  "trainingIntro": [
+    "The training centre helps welders progress from individual welding skills to understanding the manufacturing process. We work with technical documentation, welding and assembly drawings, operation sequences and self-inspection. Successful international project candidates receive orientation to Finnish manufacturing requirements.",
+    "Оқу орталығы жекелеген дәнекерлеу дағдыларынан өндірістік процесті түсінуге көшуге көмектеседі. Техникалық құжаттамамен, дәнекерлеу және құрастыру сызбаларымен жұмыс істеп, операциялар ретін және өзіндік бақылауды меңгереміз. Халықаралық жоба іріктеуінен сәтті өткендер фин кәсіпорындарының талаптарына бейімделеді.",
+    "Koulutuskeskus auttaa siirtymään yksittäisistä hitsaustaidoista tuotantoprosessin ymmärtämiseen. Harjoittelemme teknisten asiakirjojen, hitsaus- ja kokoonpanopiirustusten käyttöä, työvaiheita ja omavalvontaa. Kansainvälisen hankkeen valinnan läpäisseet perehdytetään suomalaisten yritysten vaatimuksiin."
+  ],
+  "standardKicker": [
+    "Standards framework",
+    "Нормативтік негіз",
+    "Standardiperusta"
+  ],
+  "standardTitle": [
+    "Assessment against standards, beyond weld inspection",
+    "Тек жікті бақылау емес, стандарттар бойынша бағалау",
+    "Standardien mukainen arviointi, ei vain hitsien tarkastus"
+  ],
+  "standardIntro": [
+    "Depending on the work order, qualification, weld quality and inspection requirements apply. Key reference standards:",
+    "Тапсырмаға қарай біліктілікке, қосылыс сапасына және бақылау әдістеріне қойылатын талаптар қолданылады. Негізгі стандарттар:",
+    "Tehtävän mukaan sovelletaan pätevyyttä, hitsien laatua ja tarkastusta koskevia vaatimuksia. Keskeiset viitestandardit:"
+  ],
+  "std0": [
+    "Qualification testing of steel welders",
+    "Болат дәнекерлеушілерінің біліктілік сынағы",
+    "Teräshitsaajien pätevyyskokeet"
+  ],
+  "std1": [
+    "Weld quality levels for imperfections",
+    "Дәнекерленген қосылыстар ақауларының сапа деңгейлері",
+    "Hitsausliitosten virheiden laatutasot"
+  ],
+  "std2": [
+    "General rules for selection of NDT methods",
+    "NDT әдістерін таңдаудың жалпы ережелері",
+    "NDT-menetelmien valinnan yleiset säännöt"
+  ],
+  "std3": [
+    "Destructive fracture testing",
+    "Сындыру арқылы бұза сынау",
+    "Rikkovat murtokokeet"
+  ],
+  "stdNote": [
+    "The work order defines the applicable standard, edition, inspection scope and acceptance criteria. FINDAR practical assessment does not automatically confer international certification.",
+    "Нақты стандарт, оның редакциясы, бақылау көлемі мен қабылдау критерийлері тапсырмаға сай анықталады. FINDAR практикалық бағалауы халықаралық сертификатты автоматты түрде бермейді.",
+    "Sovellettava standardi, painos, tarkastuslaajuus ja hyväksymiskriteerit määritellään tehtävässä. FINDARin käytännön arviointi ei automaattisesti anna kansainvälistä pätevyystodistusta."
+  ],
+  "galleryHint": [
+    "Swipe or scroll horizontally",
+    "Фотоларды көлденең сырғытыңыз",
+    "Selaa kuvia vaakasuunnassa"
+  ],
+  "galleryW1": [
+    "Fillet weld example",
+    "Бұрыштық жік үлгісі",
+    "Pienahitsin esimerkki"
+  ],
+  "galleryW2": [
+    "T-joint",
+    "Таврлық қосылыс",
+    "T-liitos"
+  ],
+  "galleryW3": [
+    "Weld surface",
+    "Дәнекерлеу жігінің беті",
+    "Hitsin pinta"
+  ],
+  "galleryW4": [
+    "Weld profile and transition",
+    "Жік пішіні мен өтуі",
+    "Hitsin muoto ja liittymä"
+  ],
+  "galleryW5": [
+    "Joint cross-section",
+    "Қосылыстың көлденең қимасы",
+    "Liitoksen poikkileikkaus"
+  ],
+  "galleryTitle": [
+    "Examples of welded joints",
+    "Дәнекерленген қосылыстар үлгілері",
+    "Esimerkkejä hitsausliitoksista"
+  ],
+  "galleryNote": [
+    "Illustrative material for familiarisation; photographs alone do not establish acceptance.",
+    "Танысуға арналған иллюстрациялар; фотолар қабылдау критерийлеріне сәйкестікті өздігінен дәлелдемейді.",
+    "Havainnollistavaa aineistoa; valokuvat eivät yksin osoita hyväksymiskriteerien täyttymistä."
+  ],
+  "taskProjectLink": [
+    "Assessment within the international project",
+    "Халықаралық жоба аясындағы сынақ",
+    "Kansainvälisen hankkeen arviointi"
+  ],
+  "taskProjectBack": [
+    "About the project",
+    "Жоба туралы",
+    "Tietoa hankkeesta"
+  ],
+  "projectTestCTA": [
+    "Choose an assessment task",
+    "Тапсырманы таңдау",
+    "Valitse arviointitehtävä"
+  ],
+  "criteriaTitle": [
+    "What is assessed",
+    "Сынақта не бағаланады",
+    "Mitä arvioidaan"
+  ],
+  "criteria0": [
+    "Understanding and following the work order",
+    "Құжаттама және тапсырманы орындау",
+    "Tehtävän ymmärtäminen ja noudattaminen"
+  ],
+  "criteria1": [
+    "Preparation and welding technique",
+    "Дайындау және дәнекерлеу техникасы",
+    "Valmistelu ja hitsaustekniikka"
+  ],
+  "criteria2": [
+    "Joint quality and compliance with criteria",
+    "Қосылыс сапасы және критерийлерге сәйкестік",
+    "Liitoksen laatu ja kriteerien täyttyminen"
+  ],
+  "trainingSwipe": [
+    "On mobile, swipe through training modules",
+    "Телефонда оқу модульдерін көлденең сырғытыңыз",
+    "Selaa koulutusmoduuleja puhelimella vaakasuunnassa"
   ]
 });
 
@@ -568,3 +721,20 @@ if ('IntersectionObserver' in window) {
 updateCopy();
 updateBrief();
 updateIllustration();
+
+// Independent native-scroll gallery: does not modify the task selector or URL state.
+document.querySelectorAll('[data-gallery]').forEach(gallery => {
+  const track = gallery.querySelector('.five-gallery-track');
+  const controls = gallery.querySelector('.five-gallery-controls');
+  const buttons = [...controls.querySelectorAll('button')];
+  controls.hidden = false;
+  const sync = () => { buttons[0].disabled = track.scrollLeft <= 2; buttons[1].disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2; };
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const card = track.querySelector('figure');
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    track.scrollBy({left: Number(button.dataset.galleryStep) * (card.getBoundingClientRect().width + gap), behavior: reducedMotion.matches ? 'auto' : 'smooth'});
+  }));
+  track.addEventListener('scroll', sync, {passive:true});
+  if ('ResizeObserver' in window) new ResizeObserver(sync).observe(track); else window.addEventListener('resize', sync);
+  sync();
+});
