@@ -70,7 +70,7 @@
               <legend data-copy="methodLegend">Метод сварки</legend>
               <div class="options">
                 <label class="option">
-                  <input name="method" type="radio" value="135" checked>
+                  <input name="method" type="radio" value="135">
                   <span><strong>135</strong><span data-copy="method135Short">Сплошная проволока</span></span>
                 </label>
                 <label class="option">
@@ -83,7 +83,7 @@
               <legend data-copy="jointLegend">Тип шва</legend>
               <div class="options">
                 <label class="option">
-                  <input name="joint" type="radio" value="bw" checked>
+                  <input name="joint" type="radio" value="bw">
                   <span><strong>BW</strong><span data-copy="jointBw">Стыковой</span></span>
                 </label>
                 <label class="option">
@@ -93,20 +93,20 @@
               </div>
             </fieldset>
             <a class="button button-outline" href="#registration"><span data-copy="taskAction">Записаться с этим заданием</span><span aria-hidden="true">↗</span></a>
-            <button class="inline-button" type="button" id="copy-link" data-copy="shareAction">Скопировать ссылку</button>
+            <button class="inline-button" type="button" id="copy-link" hidden data-copy="shareAction">Скопировать ссылку</button>
             <p class="copy-status" id="share-status" role="status"></p>
             <input class="copy-fallback" id="share-fallback" type="text" readonly hidden data-aria="shareFallback" aria-label="Ссылка для копирования">
           </form>
 
           <div class="task-sheet" data-scroll-scene="drafting">
             <div class="sheet-header">
-              <h3 data-task-code>135 · BW · PF</h3>
-              <div class="view-switch" role="group" aria-label="Вид карты" data-aria="viewLabel">
+              <h3 data-task-code>Не выбрано</h3>
+              <div class="view-switch" hidden role="group" aria-label="Вид карты" data-aria="viewLabel">
                 <button type="button" data-view="diagram" aria-controls="diagram" aria-pressed="true" data-copy="viewDiagram">Схема</button>
                 <button type="button" data-view="labels" aria-controls="diagram" aria-pressed="false" data-copy="viewLabels">Обозначения</button>
               </div>
             </div>
-            <figure class="task-figure draft-frame" id="diagram" data-mode="diagram"><span class="draft-frame-line" aria-hidden="true"></span>
+            <div class="task-empty" id="task-empty"><svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="12" y="8" width="40" height="48" rx="3"/><path d="M21 20h22M21 28h16M21 36h22M21 44h12"/><circle cx="48" cy="48" r="11" fill="#f3f7fc"/><path d="M43 48h10m-5-5v10"/></svg><p data-copy="taskEmptyTitle">Выберите метод сварки и тип шва</p><span data-copy="taskEmptyHint">Схема появится после выбора обоих параметров.</span></div><figure class="task-figure draft-frame" hidden id="diagram" data-mode="diagram"><span class="draft-frame-line" aria-hidden="true"></span>
               <div class="task-drafting-field">
                 <div class="task-image">
                   <img src="assets/welding-position-bw-pf.png" alt="Учебная схема 135 · BW · PF" width="1302" height="868" id="task-picture" loading="lazy" decoding="async">
@@ -119,7 +119,7 @@
               </ul>
               <figcaption data-copy="imageCaption">Учебная иллюстрация положения сварки</figcaption>
             </figure>
-            <dl class="sheet-details" aria-live="polite">
+            <dl class="sheet-details" hidden aria-live="polite">
               <div><dt data-copy="detailMethod">Метод</dt><dd data-method-description>MAG, сплошная проволока</dd></div>
               <div><dt data-copy="detailPosition">Положение</dt><dd data-copy="stripPosition">Вертикально снизу вверх</dd></div>
               <div><dt data-copy="jointLegend">Тип шва</dt><dd data-joint-description>Стыковой</dd></div>
@@ -140,13 +140,13 @@
 <div class="wrap registration-contact-head">
 <p class="eyebrow"><span data-copy="newContactKicker">Контакты и запись</span></p>
 <h2 id="contact-title"><span data-copy="newContactTitle">Записаться на тестирование</span></h2>
-<p class="contact-intro"><span data-copy="newContactIntro">Заполните анкету в три шага. Код участника и выбранное задание автоматически войдут в готовое сообщение для FINDAR.</span></p>
+<p class="contact-intro"><span data-copy="newContactIntro">Заполните анкету в три шага. Код участника и, если выбрано, задание автоматически войдут в готовое сообщение для FINDAR.</span></p>
 <a class="reg-general-link" href="https://wa.me/77017170111"><span data-copy="regGeneralContact">Другие вопросы — связаться с FINDAR</span> ↗</a>
 <p class="five-contact-note"><span data-copy="contactNoBooking">Дата и условия участия согласовываются индивидуально.</span></p>
 </div>
 <div class="wrap registration" id="registration">
 <form class="reg-panel" id="registration-form" method="dialog" novalidate>
-<div class="reg-panel-heading"><div><p class="reg-kicker">FINDAR / CC MASTERS</p><h3><span data-copy="regTitle">Регистрация на тестирование</span></h3><p><span data-copy="regIntro">Заполните анкету участника международного проекта FINDAR и CC MASTERS.</span></p></div><div class="reg-stamp" id="registration-stamp"><span data-copy="contactSelection">Текущий выбор</span><strong data-task-code>135 · BW · PF</strong><small data-copy="contactCode">Код участника</small><b id="registration-code">—</b></div></div>
+<div class="reg-panel-heading"><div><p class="reg-kicker">FINDAR / CC MASTERS</p><h3><span data-copy="regTitle">Регистрация на тестирование</span></h3><p><span data-copy="regIntro">Заполните анкету участника международного проекта FINDAR и CC MASTERS.</span></p></div><div class="reg-stamp" id="registration-stamp"><span data-copy="contactSelection">Текущий выбор</span><strong data-task-code>Не выбрано</strong><a href="#task" class="reg-task-link" data-copy="regChooseTask">Выбрать задание (необязательно)</a><small data-copy="contactCode">Код участника</small><b id="registration-code">—</b></div></div>
 <div class="reg-stepbar" hidden><p class="reg-step-count" aria-live="polite"><span data-copy="regStepWord">Шаг</span> <b id="registration-step-number">1</b> / 3</p><div><span data-copy="regGroupContact">Личные данные</span><span data-copy="regGroupSkills">Профессиональные навыки</span><span data-copy="regGroupExtra">Дополнительные сведения</span></div><progress max="3" value="1" aria-label="Ход регистрации" data-aria="regProgress"></progress></div>
 <div class="reg-groups" hidden><section class="reg-group" data-reg-step="0" aria-labelledby="reg-group-0"><div class="reg-group-heading"><span class="reg-group-tag">CONTACT</span><h4 id="reg-group-0" tabindex="-1"><span data-copy="regGroupContact">Личные данные</span></h4></div><div class="reg-fields"><label class="reg-field"><span class="reg-label"><span data-copy="regName">ФИО</span><span aria-hidden="true" class="reg-asterisk">*</span></span><input name="fullname" type="text" autocomplete="name" maxlength="150" required></label><label class="reg-field"><span class="reg-label"><span data-copy="regEmail">Электронная почта</span><span aria-hidden="true" class="reg-asterisk">*</span></span><input name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" maxlength="254" required></label></div></section><section class="reg-group" hidden data-reg-step="1" aria-labelledby="reg-group-1"><div class="reg-group-heading"><span class="reg-group-tag">SKILLS</span><h4 id="reg-group-1" tabindex="-1"><span data-copy="regGroupSkills">Профессиональные навыки</span></h4></div><div class="reg-fields"><fieldset class="reg-field reg-method"><legend><span data-copy="regMethods">Методы сварки MAG</span><span aria-hidden="true" class="reg-asterisk">*</span></legend><div class="reg-options"><label class="reg-option method"><input name="process" value="135" type="checkbox"><span><b>135</b><small><span data-copy="regSolid">Сплошная проволока</span></small></span></label><label class="reg-option method"><input name="process" value="136" type="checkbox"><span><b>136</b><small><span data-copy="regFlux">Порошковая проволока</span></small></span></label></div><p class="reg-hint"><span data-copy="regMulti">Можно выбрать оба метода.</span></p></fieldset><fieldset class="reg-field reg-choice"><legend><span data-copy="regGouging">Опыт работы со строжкой</span><span aria-hidden="true" class="reg-asterisk">*</span></legend><div class="reg-options"><label class="reg-option"><input type="radio" name="gouging" value="yes" required><span><span data-copy="regYes">Да</span></span></label><label class="reg-option"><input type="radio" name="gouging" value="no" required><span><span data-copy="regNo">Нет</span></span></label></div></fieldset><label class="reg-field"><span class="reg-label"><span data-copy="regYears">Опыт работы сварщиком, лет</span><span aria-hidden="true" class="reg-asterisk">*</span></span><input name="years" type="number" min="0" max="80" step="0.1" inputmode="decimal" placeholder="0" required></label><label class="reg-field"><span class="reg-label"><span data-copy="regEmployer">Последнее место работы</span><span aria-hidden="true" class="reg-asterisk">*</span></span><input name="employer" type="text" autocomplete="organization" maxlength="200" placeholder=" " required></label></div></section><section class="reg-group" hidden data-reg-step="2" aria-labelledby="reg-group-2"><div class="reg-group-heading"><span class="reg-group-tag">ADDITIONAL</span><h4 id="reg-group-2" tabindex="-1"><span data-copy="regGroupExtra">Дополнительные сведения</span></h4></div><div class="reg-fields"><fieldset class="reg-field reg-choice"><legend><span data-copy="regLicense">Водительское удостоверение</span><span aria-hidden="true" class="reg-asterisk">*</span></legend><div class="reg-options"><label class="reg-option"><input type="radio" name="license" value="yes" required><span><span data-copy="regYes">Да</span></span></label><label class="reg-option"><input type="radio" name="license" value="no" required><span><span data-copy="regNo">Нет</span></span></label></div></fieldset><div class="reg-adaptation"><p><span data-copy="regFamilyLater">Семейное положение и наличие детей обсуждаются отдельно, на этапе адаптации после успешного отбора. Эти данные не входят в заявку.</span></p></div>
 <div class="reg-review"><h5><span data-copy="regReviewTitle">Ваша заявка в WhatsApp</span></h5><div class="reg-message-preview" id="registration-summary" aria-label="WhatsApp"></div><p><span data-copy="regPrivacy">Проверьте сообщение. После перехода в WhatsApp нажмите «Отправить». Сайт не хранит анкету и не отправляет сообщение самостоятельно.</span></p></div></div></section></div>

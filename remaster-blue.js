@@ -784,7 +784,31 @@ Object.assign(strings, {
     "Ilmoittaudu tällä tehtävällä"
   ]
 });
+Object.assign(strings, {
+  "taskEmptyTitle": [
+    "Choose a welding process and weld type",
+    "Дәнекерлеу әдісі мен жік түрін таңдаңыз",
+    "Valitse hitsausprosessi ja hitsityyppi"
+  ],
+  "taskEmptyHint": [
+    "The diagram appears after both options are selected.",
+    "Екі параметр таңдалғаннан кейін сызба көрсетіледі.",
+    "Piirros tulee näkyviin, kun molemmat valinnat on tehty."
+  ],
+  "regChooseTask": [
+    "Choose a task (optional)",
+    "Тапсырманы таңдау (міндетті емес)",
+    "Valitse tehtävä (valinnainen)"
+  ],
+  "newContactIntro": [
+    "Complete the form in three steps. The participant code and, if selected, the task will be included in the prepared message to FINDAR.",
+    "Сауалнаманы үш қадамда толтырыңыз. Қатысушы коды және таңдалған болса, тапсырма FINDAR-ға арналған дайын хабарламаға қосылады.",
+    "Täytä lomake kolmessa vaiheessa. Osallistujakoodi ja mahdollisesti valittu tehtävä lisätään FINDARille osoitettuun viestiin."
+  ]
+});
 const dynamic = {
+  taskNotSelected: ['Не выбрано','Not selected','Таңдалмаған','Ei valittu'],
+  taskGenericCTA: ['Записаться на тестирование','Register for assessment','Сынаққа жазылу','Ilmoittaudu arviointiin'],
   title: ['FINDAR — Центр оценки и подготовки сварщиков', 'FINDAR — Welder assessment and training centre', 'FINDAR — Дәнекерлеушілерді бағалау және даярлау орталығы', 'FINDAR — Hitsaajien arviointi- ja koulutuskeskus'],
   process135: ['MAG, сплошная проволока', 'MAG, solid wire', 'MAG, тұтас сым', 'MAG, umpilanka'],
   process136: ['MAG, порошковая проволока', 'MAG, flux-cored wire', 'MAG, ұнтақты сым', 'MAG, täytelanka'],
@@ -838,14 +862,15 @@ function savePreference(key, value, storage) {
 
 function stateFromUrl() {
   const query = new URL(location.href).searchParams;
-  const joint = query.get('joint')?.toLowerCase() === 'fw' ? 'fw' : 'bw';
-  return {method: query.get('method') === '136' ? '136' : '135', joint};
+  const method = query.get('method');
+  const joint = query.get('joint')?.toLowerCase();
+  return {method: ['135','136'].includes(method) ? method : '', joint: ['bw','fw'].includes(joint) ? joint : ''};
 }
 
 function taskUrl(includeAnchor = false) {
   const url = new URL(location.href);
-  url.searchParams.set('method', state.method);
-  url.searchParams.set('joint', state.joint);
+  if (state.method) url.searchParams.set('method', state.method); else url.searchParams.delete('method');
+  if (state.joint) url.searchParams.set('joint', state.joint); else url.searchParams.delete('joint');
   if (includeAnchor) url.hash = 'task';
   return url;
 }
@@ -865,23 +890,30 @@ function updateCopy() {
   document.querySelectorAll('.copy-status').forEach(status => { status.textContent = ''; });
 }
 
+function hasTask() { return sheets.has(state.method + '-' + state.joint); }
 function codeLabel() {
-  return state.method + ' · ' + state.joint.toUpperCase() + ' · PF';
+  return hasTask() ? state.method + ' · ' + state.joint.toUpperCase() + ' · PF' : text('taskNotSelected');
 }
 
 function updateBrief() {
   const values = {
     'task-code': codeLabel(),
-    'method-code': state.method,
-    'method-description': text('process' + state.method),
-    'joint-code': state.joint.toUpperCase(),
-    'joint-description': text(state.joint === 'bw' ? 'jointBw' : 'jointFw'),
+    'method-code': state.method || '-',
+    'method-description': state.method ? text('process' + state.method) : '-',
+    'joint-code': state.joint ? state.joint.toUpperCase() : '-',
+    'joint-description': state.joint ? text(state.joint === 'bw' ? 'jointBw' : 'jointFw') : '-',
   };
   Object.entries(values).forEach(([key, value]) => {
     document.querySelectorAll('[data-' + key + ']').forEach(element => { element.textContent = value; });
   });
-  form.elements.method.value = state.method;
-  form.elements.joint.value = state.joint;
+  form.querySelectorAll('input[name=method],input[name=joint]').forEach(input => { input.checked = input.value === state[input.name]; });
+  const complete = hasTask();
+  document.querySelector('#task-empty').hidden = complete;
+  figure.hidden = !complete;
+  document.querySelector('.sheet-details').hidden = !complete;
+  document.querySelector('.view-switch').hidden = !complete;
+  document.querySelector('#copy-link').hidden = !complete;
+  document.querySelector('[data-copy=taskAction]').textContent = text(complete ? 'taskAction' : 'taskGenericCTA');
   const current = document.querySelector('#task-picture');
   if (renderedSheet === state.method + '-' + state.joint) {
     current.alt = text('diagramAlt') + ' ' + codeLabel();
@@ -895,6 +927,11 @@ async function updateIllustration() {
   pendingImage?.remove();
   pendingImage = null;
   imageStatus.hidden = true;
+  if (!hasTask()) {
+    current.hidden = true;
+    imageFrame.removeAttribute('aria-busy');
+    return;
+  }
   if (key === renderedSheet) {
     current.hidden = false;
     imageFrame.removeAttribute('aria-busy');
@@ -1032,18 +1069,20 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
  const back=panel.querySelector('.reg-back'),next=panel.querySelector('.reg-next'),submit=panel.querySelector('.reg-submit'),status=panel.querySelector('.reg-status'),summary=panel.querySelector('#registration-summary'),stamp=panel.querySelector('#registration-stamp'),processes=[...panel.querySelectorAll('[name=process]')],stepNumber=panel.querySelector('#registration-step-number');
  let step=0;
  const messages={
-  ru:{method:'Выберите хотя бы один метод сварки.',empty:'Заполните это поле.',route:'Казахстан \u2192 Финляндия',intro:'Добрый день! Хочу пройти практическое испытание в рамках вашего международного проекта.',person:'\u25AA О кандидате',skills:'\u2699 Квалификация и опыт',task:'\u2611 Выбранное задание',end:'Буду благодарен за информацию о следующих этапах.',sent:'Откроется WhatsApp. Проверьте и отправьте сообщение.',code:'Код участника',name:'ФИО',email:'Email',methods:'Методы сварки',years:'Опыт работы, лет',gouging:'Строжка (Gouging)',license:'Водительское удостоверение',employer:'Последнее место работы',none:'—'},
-  en:{method:'Select at least one welding process.',empty:'Complete this field.',route:'Kazakhstan \u2192 Finland',intro:'Hello! I would like to take a practical assessment as part of your international project.',person:'\u25AA About the candidate',skills:'\u2699 Qualifications and experience',task:'\u2611 Selected task',end:'I would appreciate information about the next steps.',sent:'WhatsApp will open. Review and send the message.',code:'Participant code',name:'Full name',email:'Email',methods:'Welding processes',years:'Experience, years',gouging:'Gouging',license:'Driving licence',employer:'Most recent employer',none:'—'},
-  kk:{method:'Кемінде бір дәнекерлеу әдісін таңдаңыз.',empty:'Бұл өрісті толтырыңыз.',route:'Қазақстан \u2192 Финляндия',intro:'Сәлеметсіз бе! Халықаралық жобаңыз аясында практикалық сынақтан өткім келеді.',person:'\u25AA Үміткер туралы',skills:'\u2699 Біліктілік және тәжірибе',task:'\u2611 Таңдалған тапсырма',end:'Келесі кезеңдер туралы ақпарат берсеңіз, алғысымды білдіремін.',sent:'WhatsApp ашылады. Хабарламаны тексеріп, жіберіңіз.',code:'Қатысушы коды',name:'Т.А.Ә.',email:'Email',methods:'Дәнекерлеу әдістері',years:'Тәжірибе, жыл',gouging:'Доғалық жону (Gouging)',license:'Жүргізуші куәлігі',employer:'Соңғы жұмыс орны',none:'—'},
-  fi:{method:'Valitse vähintään yksi hitsausprosessi.',empty:'Täytä tämä kenttä.',route:'Kazakstan \u2192 Suomi',intro:'Hei! Haluaisin osallistua kansainvälisen hankkeenne käytännön arviointiin.',person:'\u25AA Hakijan tiedot',skills:'\u2699 Pätevyys ja kokemus',task:'\u2611 Valittu tehtävä',end:'Olisin kiitollinen tiedosta seuraavista vaiheista.',sent:'WhatsApp avautuu. Tarkista ja lähetä viesti.',code:'Osallistujakoodi',name:'Koko nimi',email:'Email',methods:'Hitsausprosessit',years:'Kokemus, vuotta',gouging:'Talttaus (Gouging)',license:'Ajokortti',employer:'Viimeisin työnantaja',none:'—'}
+  ru:{method:'Выберите хотя бы один метод сварки.',empty:'Заполните это поле.',intro:'Добрый день! Хочу пройти практическое испытание в рамках вашего международного проекта.',person:'О кандидате',skills:'Квалификация и опыт',task:'Выбранное задание',end:'Буду благодарен за информацию о следующих этапах.',sent:'Откроется WhatsApp. Проверьте и отправьте сообщение.',code:'Код участника',name:'ФИО',email:'Email',methods:'Методы сварки',years:'Опыт работы, лет',gouging:'Строжка (Gouging)',license:'Водительское удостоверение',employer:'Последнее место работы',none:'-'},
+  en:{method:'Select at least one welding process.',empty:'Complete this field.',intro:'Hello! I would like to take a practical assessment as part of your international project.',person:'About the candidate',skills:'Qualifications and experience',task:'Selected task',end:'I would appreciate information about the next steps.',sent:'WhatsApp will open. Review and send the message.',code:'Participant code',name:'Full name',email:'Email',methods:'Welding processes',years:'Experience, years',gouging:'Gouging',license:'Driving licence',employer:'Most recent employer',none:'-'},
+  kk:{method:'Кемінде бір дәнекерлеу әдісін таңдаңыз.',empty:'Бұл өрісті толтырыңыз.',intro:'Сәлеметсіз бе! Халықаралық жобаңыз аясында практикалық сынақтан өткім келеді.',person:'Үміткер туралы',skills:'Біліктілік және тәжірибе',task:'Таңдалған тапсырма',end:'Келесі кезеңдер туралы ақпарат берсеңіз, алғысымды білдіремін.',sent:'WhatsApp ашылады. Хабарламаны тексеріп, жіберіңіз.',code:'Қатысушы коды',name:'Т.А.Ә.',email:'Email',methods:'Дәнекерлеу әдістері',years:'Тәжірибе, жыл',gouging:'Доғалық жону (Gouging)',license:'Жүргізуші куәлігі',employer:'Соңғы жұмыс орны',none:'-'},
+  fi:{method:'Valitse vähintään yksi hitsausprosessi.',empty:'Täytä tämä kenttä.',intro:'Hei! Haluaisin osallistua kansainvälisen hankkeenne käytännön arviointiin.',person:'Hakijan tiedot',skills:'Pätevyys ja kokemus',task:'Valittu tehtävä',end:'Olisin kiitollinen tiedosta seuraavista vaiheista.',sent:'WhatsApp avautuu. Tarkista ja lähetä viesti.',code:'Osallistujakoodi',name:'Koko nimi',email:'Email',methods:'Hitsausprosessit',years:'Kokemus, vuotta',gouging:'Talttaus (Gouging)',license:'Ajokortti',employer:'Viimeisin työnantaja',none:'-'}
  };
  const words=()=>messages[document.documentElement.lang]||messages.ru;
  const val=name=>String(panel.elements.namedItem(name)?.value??'').trim().replace(/\s+/g,' ');
  const choice=name=>val(name)==='yes'?text('regYes'):val(name)==='no'?text('regNo'):words().none;
  function lines(){
-  const w=words();const field=(label,value)=>[false,label+': '+(value||w.none)];
+  const w=words();const field=(label,value)=>[false,'- '+label+': '+(value||w.none)];
   const methods=processes.filter(p=>p.checked).map(p=>p.value).join(', ');
-  return [[true,'FINDAR • CC MASTERS'],[false,w.route],[false,''],[false,w.intro],[false,''],[true,'\u25C6 '+w.code+': '+code],[false,''],[true,w.person],field(w.name,val('fullname')),field(w.email,val('email')),[false,''],[true,w.skills],field(w.methods,methods?'MAG '+methods:''),field(w.years,val('years')),field(w.gouging,choice('gouging')),field(w.license,choice('license')),field(w.employer,val('employer')),[false,''],[true,w.task],[true,codeLabel()],[false,text(state.joint==='bw'?'jointBw':'jointFw')+' · '+text('stripPosition')],[false,''],[false,w.end]];
+  const result = [[true,'FINDAR - CC MASTERS'],[false,''],[false,w.intro],[false,''],[true,w.code+': '+code],[false,''],[true,w.person],field(w.name,val('fullname')),field(w.email,val('email')),[false,''],[true,w.skills],field(w.methods,methods?'MAG '+methods:''),field(w.years,val('years')),field(w.gouging,choice('gouging')),field(w.license,choice('license')),field(w.employer,val('employer'))];
+  if (hasTask()) result.push([false,''],[true,w.task],[true,state.method+' - '+state.joint.toUpperCase()+' - PF'],[false,text(state.joint==='bw'?'jointBw':'jointFw')+' - '+text('stripPosition')]);
+  result.push([false,''],[false,w.end]); return result;
  }
  function message(){return lines().map(([bold,line])=>bold?'*'+line+'*':line).join('\n')}
  function review(){summary.replaceChildren();for(const [bold,line] of lines()){const el=document.createElement(bold?'strong':'span');el.textContent=line||'\u00a0';summary.append(el)}}
