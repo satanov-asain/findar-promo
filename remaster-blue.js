@@ -354,9 +354,9 @@ Object.assign(strings, {
     "Arvioinnin läpäisyn jälkeen"
   ],
   "taskIntroNew": [
-    "The practical assessment is the first selection stage of the FINDAR × CC MASTERS project. Candidates weld a joint to a work order; sample quality, compliance with technical requirements and practical skills are then evaluated. The project covers MAG processes 135 and 136 in position PF.",
-    "Практикалық сынақ — FINDAR × CC MASTERS халықаралық жобасына іріктеудің алғашқы кезеңі. Үміткер тапсырма бойынша қосылыс дәнекерлейді, содан кейін үлгі сапасы, техникалық талаптардың сақталуы және практикалық дағдылар бағаланады. Жоба PF қалпында MAG 135 және 136 әдістерін қамтиды.",
-    "Käytännön koe on FINDAR × CC MASTERS -hankkeen valinnan ensimmäinen vaihe. Ehdokas hitsaa liitoksen tehtävän mukaisesti, minkä jälkeen arvioidaan koekappaleen laatu, teknisten vaatimusten noudattaminen ja käytännön osaaminen. Hankkeessa käytetään MAG-prosesseja 135 ja 136 PF-asennossa."
+    "The practical assessment is the first selection stage of the FINDAR / CC MASTERS project. Candidates weld a joint to a work order; sample quality, compliance with technical requirements and practical skills are then evaluated. The project covers MAG processes 135 and 136 in position PF.",
+    "Практикалық сынақ — FINDAR / CC MASTERS халықаралық жобасына іріктеудің алғашқы кезеңі. Үміткер тапсырма бойынша қосылыс дәнекерлейді, содан кейін үлгі сапасы, техникалық талаптардың сақталуы және практикалық дағдылар бағаланады. Жоба PF қалпында MAG 135 және 136 әдістерін қамтиды.",
+    "Käytännön koe on FINDAR / CC MASTERS -hankkeen valinnan ensimmäinen vaihe. Ehdokas hitsaa liitoksen tehtävän mukaisesti, minkä jälkeen arvioidaan koekappaleen laatu, teknisten vaatimusten noudattaminen ja käytännön osaaminen. Hankkeessa käytetään MAG-prosesseja 135 ja 136 PF-asennossa."
   ],
   "trainingIntro": [
     "The training centre helps welders progress from individual welding skills to understanding the manufacturing process. We work with technical documentation, welding and assembly drawings, operation sequences and self-inspection. Successful international project candidates receive orientation to Finnish manufacturing requirements.",
