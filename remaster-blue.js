@@ -807,6 +807,7 @@ Object.assign(strings, {
   ]
 });
 Object.assign(strings, {"heroRegisterGold":["Register for assessment","Сынаққа жазылу","Ilmoittaudu arviointiin"],"practiceNav":["Practice","Практика","Harjoittelu"]});
+Object.assign(strings, {"commandMenu":["Menu","Мәзір","Valikko"],"commandHeroIntro":["Practical assessment and professional training of welders against international standards.","Халықаралық стандарттар бойынша дәнекерлеушілерді практикалық сынау және кәсіби даярлау.","Hitsaajien käytännön arviointi ja ammatillinen koulutus kansainvälisten standardien mukaisesti."],"commandHeroTitle":["Assessment and training","Бағалау және даярлау","Arviointi ja koulutus"],"commandHeroWelders":["of welders","дәнекерлеушілерді","hitsaajille"],"commandWhatsApp":["Contact on WhatsApp","WhatsApp-қа жазу","Ota yhteyttä WhatsAppissa"],"commandQuick":["Choose an assessment task","Сынақ тапсырмасын таңдаңыз","Valitse arviointitehtävä"],"commandOptional":["Optional","Қалауыңызша","Valinnainen"],"commandViewTask":["Open simulator","Симуляторды ашу","Avaa simulaattori"],"commandCopy":["Copy code","Кодты көшіру","Kopioi koodi"]});
 const dynamic = {
   taskNotSelected: ['Не выбрано','Not selected','Таңдалмаған','Ei valittu'],
   taskGenericCTA: ['Записаться на тестирование','Register for assessment','Сынаққа жазылу','Ilmoittaudu arviointiin'],
