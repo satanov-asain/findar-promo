@@ -125,7 +125,7 @@ window.FINDAR_LOCALES = {
     "regBack": "Zurück",
     "regNext": "Weiter",
     "regSubmit": "Weiter zu WhatsApp",
-    "regNoScript": "Aktivieren Sie JavaScript zur Anmeldung. Für andere Fragen nutzen Sie den WhatsApp-Link oben.",
+    "regNoScript": "Aktivieren Sie JavaScript zur Anmeldung.",
     "footerIntro": "Praktische Schweißerprüfung",
     "backTop": "Nach oben ↑",
     "taskNotSelected": "Nicht ausgewählt",
@@ -149,7 +149,15 @@ window.FINDAR_LOCALES = {
     "photoOpen": "Foto öffnen",
     "photoClose": "Schließen",
     "photoPrev": "Vorheriges Foto",
-    "photoNext": "Nächstes Foto"
+    "photoNext": "Nächstes Foto",
+    "consentTitle": "Einwilligung zur Verarbeitung personenbezogener Daten",
+    "consentPreview": "Testversion: Bitte fiktive Daten verwenden. Betreiberangaben und endgültige Bedingungen werden vor dem Start bestätigt.",
+    "consentDetails": "Einwilligungsbedingungen (Entwurf)",
+    "consentText": "Vorgesehener Betreiber: FINDAR-Einzelunternehmen. Zweck: Prüfung der Bewerbung, Kontaktaufnahme und Organisation der Prüfung. Daten: Name, E-Mail, Schweißverfahren, Erfahrung im Fugenhobeln, Berufserfahrung, letzter Arbeitgeber, Führerscheinstatus, Teilnehmercode und gegebenenfalls gewählte Aufgabe. Die Einwilligung gilt bis zur Zweckerreichung. Beim Öffnen von WhatsApp werden Daten zur Nachrichtenerstellung an WhatsApp übertragen; grenzüberschreitende Verarbeitung ist möglich. Keine öffentliche Verbreitung. Die Weitergabe an den finnischen Partner zur weiteren Auswahl erfordert eine gesonderte Vereinbarung. Widerruf durch Mitteilung an den Betreiber, nach Versand auch per Antwort im Chat. Die Website speichert keine Bewerbung auf einem Server.",
+    "consentCheck": "Ich habe die Bedingungen gelesen und willige in die Erhebung, Verarbeitung und Übermittlung der genannten Daten über WhatsApp zur Bearbeitung meiner Bewerbung ein.",
+    "consentMessage": "Einwilligung zur Datenverarbeitung",
+    "consentConfirmed": "Bestätigt",
+    "consentRequired": "Bitte bestätigen Sie die Einwilligung."
   },
   "uz": {
     "skip": "Kontentga o‘tish",
@@ -276,7 +284,7 @@ window.FINDAR_LOCALES = {
     "regBack": "Orqaga",
     "regNext": "Keyingi",
     "regSubmit": "WhatsApp’ga o‘tish",
-    "regNoScript": "Ro‘yxatdan o‘tish uchun JavaScript’ni yoqing. Boshqa savollar uchun yuqoridagi WhatsApp havolasidan foydalaning.",
+    "regNoScript": "Ro‘yxatdan o‘tish uchun JavaScript’ni yoqing.",
     "footerIntro": "Payvandchilarni amaliy baholash",
     "backTop": "Yuqoriga ↑",
     "taskNotSelected": "Tanlanmagan",
@@ -300,7 +308,15 @@ window.FINDAR_LOCALES = {
     "photoOpen": "Rasmni ochish",
     "photoClose": "Yopish",
     "photoPrev": "Oldingi rasm",
-    "photoNext": "Keyingi rasm"
+    "photoNext": "Keyingi rasm",
+    "consentTitle": "Shaxsiy ma’lumotlarni qayta ishlashga rozilik",
+    "consentPreview": "Sinov versiyasi: o‘ylab topilgan ma’lumotlardan foydalaning. Operator rekvizitlari va yakuniy shartlar ishga tushirishdan oldin tasdiqlanadi.",
+    "consentDetails": "Rozilik shartlari (loyiha)",
+    "consentText": "Rejalashtirilgan operator — FINDAR yakka tartibdagi tadbirkor. Maqsad: arizani ko‘rib chiqish, nomzod bilan bog‘lanish va sinovni tashkil etish. Ma’lumotlar: ism-sharif, email, payvandlash usullari, o‘yish tajribasi, ish staji, oxirgi ish joyi, haydovchilik guvohnomasi mavjudligi, ishtirokchi kodi va tanlangan topshiriq (agar bo‘lsa). Rozilik maqsadga erishilgunga qadar amal qiladi. WhatsApp ochilganda xabarni tayyorlash uchun ma’lumotlar xizmatga uzatiladi; transchegaraviy ishlov berish mumkin. Ommaviy tarqatish ko‘zda tutilmagan. Finlyandiyadagi hamkorga keyingi tanlov uchun uzatish alohida kelishuvni talab qiladi. Operatorga xabar berib rozilikni qaytarish mumkin; ariza yuborilgach chatda javob yozing. Sayt arizani serverda saqlamaydi.",
+    "consentCheck": "Shartlarni o‘qidim va arizani ko‘rib chiqish uchun ko‘rsatilgan ma’lumotlarni yig‘ish, qayta ishlash va WhatsApp orqali uzatishga roziman.",
+    "consentMessage": "Ma’lumotlarni qayta ishlashga rozilik",
+    "consentConfirmed": "Tasdiqlandi",
+    "consentRequired": "Davom etish uchun rozilikni tasdiqlang."
   },
   "sv": {
     "skip": "Till innehållet",
@@ -427,7 +443,7 @@ window.FINDAR_LOCALES = {
     "regBack": "Tillbaka",
     "regNext": "Nästa",
     "regSubmit": "Fortsätt till WhatsApp",
-    "regNoScript": "Aktivera JavaScript för anmälan. Använd WhatsApp-länken ovan för övriga frågor.",
+    "regNoScript": "Aktivera JavaScript för anmälan.",
     "footerIntro": "Praktisk svetsarbedömning",
     "backTop": "Till toppen ↑",
     "taskNotSelected": "Inte valt",
@@ -451,7 +467,15 @@ window.FINDAR_LOCALES = {
     "photoOpen": "Öppna foto",
     "photoClose": "Stäng",
     "photoPrev": "Föregående foto",
-    "photoNext": "Nästa foto"
+    "photoNext": "Nästa foto",
+    "consentTitle": "Samtycke till behandling av personuppgifter",
+    "consentPreview": "Testversion: använd fiktiva uppgifter. Personuppgiftsansvarig och slutliga villkor fastställs före lansering.",
+    "consentDetails": "Samtyckesvillkor (utkast)",
+    "consentText": "Planerad personuppgiftsansvarig: FINDAR, enskild näringsidkare. Ändamål: granska ansökan, kontakta kandidaten och ordna provet. Uppgifter: namn, e-post, svetsmetoder, mejslingserfarenhet, erfarenhet i år, senaste arbetsgivare, körkortsinnehav, deltagarkod och vald uppgift (om någon). Samtycket gäller tills ändamålet uppnåtts. När WhatsApp öppnas överförs uppgifterna till tjänsten för att skapa meddelandet; gränsöverskridande behandling kan förekomma. Ingen offentlig spridning avses. Överföring till den finska partnern för vidare urval kräver separat överenskommelse. Återkalla genom att meddela ansvarig, efter ansökan även genom svar i chatten. Webbplatsen lagrar inte ansökan på en server.",
+    "consentCheck": "Jag har läst villkoren och samtycker till insamling, behandling och överföring av uppgifterna via WhatsApp för att behandla min ansökan.",
+    "consentMessage": "Samtycke till databehandling",
+    "consentConfirmed": "Bekräftat",
+    "consentRequired": "Bekräfta samtycket för att fortsätta."
   },
   "da": {
     "skip": "Til indhold",
@@ -578,7 +602,7 @@ window.FINDAR_LOCALES = {
     "regBack": "Tilbage",
     "regNext": "Næste",
     "regSubmit": "Fortsæt til WhatsApp",
-    "regNoScript": "Aktivér JavaScript for tilmelding. Brug WhatsApp-linket ovenfor til andre spørgsmål.",
+    "regNoScript": "Aktivér JavaScript for tilmelding.",
     "footerIntro": "Praktisk svejservurdering",
     "backTop": "Til toppen ↑",
     "taskNotSelected": "Ikke valgt",
@@ -602,7 +626,15 @@ window.FINDAR_LOCALES = {
     "photoOpen": "Åbn foto",
     "photoClose": "Luk",
     "photoPrev": "Forrige foto",
-    "photoNext": "Næste foto"
+    "photoNext": "Næste foto",
+    "consentTitle": "Samtykke til behandling af personoplysninger",
+    "consentPreview": "Testversion: brug fiktive oplysninger. Den dataansvarliges oplysninger og endelige vilkår fastlægges før lancering.",
+    "consentDetails": "Samtykkevilkår (udkast)",
+    "consentText": "Planlagt dataansvarlig: FINDAR, enkeltmandsvirksomhed. Formål: behandle ansøgningen, kontakte kandidaten og arrangere prøven. Oplysninger: navn, e-mail, svejsemetoder, mejslingserfaring, erhvervserfaring, seneste arbejdsgiver, kørekortstatus, deltagerkode og eventuelt valgt opgave. Samtykket gælder indtil formålet er opfyldt. Ved åbning af WhatsApp overføres oplysninger til tjenesten for at danne beskeden; grænseoverskridende behandling kan forekomme. Ingen offentlig videregivelse. Overførsel til den finske partner til videre udvælgelse kræver særskilt aftale. Samtykke kan trækkes tilbage ved besked til den dataansvarlige; efter ansøgningen også ved svar i chatten. Hjemmesiden gemmer ikke ansøgningen på en server.",
+    "consentCheck": "Jeg har læst vilkårene og samtykker til indsamling, behandling og overførsel af oplysningerne via WhatsApp til behandling af min ansøgning.",
+    "consentMessage": "Samtykke til databehandling",
+    "consentConfirmed": "Bekræftet",
+    "consentRequired": "Bekræft samtykket for at fortsætte."
   },
   "nb": {
     "skip": "Til innhold",
@@ -729,7 +761,7 @@ window.FINDAR_LOCALES = {
     "regBack": "Tilbake",
     "regNext": "Neste",
     "regSubmit": "Fortsett til WhatsApp",
-    "regNoScript": "Aktiver JavaScript for påmelding. Bruk WhatsApp-lenken ovenfor for andre spørsmål.",
+    "regNoScript": "Aktiver JavaScript for påmelding.",
     "footerIntro": "Praktisk sveiservurdering",
     "backTop": "Til toppen ↑",
     "taskNotSelected": "Ikke valgt",
@@ -753,7 +785,15 @@ window.FINDAR_LOCALES = {
     "photoOpen": "Åpne bilde",
     "photoClose": "Lukk",
     "photoPrev": "Forrige bilde",
-    "photoNext": "Neste bilde"
+    "photoNext": "Neste bilde",
+    "consentTitle": "Samtykke til behandling av personopplysninger",
+    "consentPreview": "Testversjon: bruk fiktive opplysninger. Behandlingsansvarliges opplysninger og endelige vilkår fastsettes før lansering.",
+    "consentDetails": "Samtykkevilkår (utkast)",
+    "consentText": "Planlagt behandlingsansvarlig: FINDAR, enkeltpersonforetak. Formål: behandle søknaden, kontakte kandidaten og arrangere prøven. Opplysninger: navn, e-post, sveisemetoder, meislingserfaring, arbeidserfaring, siste arbeidsgiver, førerkortstatus, deltakerkode og eventuell valgt oppgave. Samtykket gjelder til formålet er oppnådd. Ved åpning av WhatsApp overføres opplysninger til tjenesten for å lage meldingen; grenseoverskridende behandling kan forekomme. Ingen offentlig spredning. Overføring til finsk partner for videre utvelgelse krever separat avtale. Samtykket kan trekkes tilbake ved å varsle den ansvarlige; etter søknaden også ved svar i chatten. Nettstedet lagrer ikke søknaden på en server.",
+    "consentCheck": "Jeg har lest vilkårene og samtykker til innsamling, behandling og overføring av opplysningene via WhatsApp for å behandle søknaden min.",
+    "consentMessage": "Samtykke til databehandling",
+    "consentConfirmed": "Bekreftet",
+    "consentRequired": "Bekreft samtykket for å fortsette."
   },
   "hi": {
     "skip": "सामग्री पर जाएँ",
@@ -880,7 +920,7 @@ window.FINDAR_LOCALES = {
     "regBack": "वापस",
     "regNext": "आगे",
     "regSubmit": "WhatsApp पर जाएँ",
-    "regNoScript": "पंजीकरण के लिए JavaScript सक्षम करें। अन्य प्रश्नों के लिए ऊपर WhatsApp लिंक का उपयोग करें।",
+    "regNoScript": "पंजीकरण के लिए JavaScript सक्षम करें।",
     "footerIntro": "वेल्डरों का व्यावहारिक मूल्यांकन",
     "backTop": "ऊपर जाएँ ↑",
     "taskNotSelected": "नहीं चुना गया",
@@ -904,6 +944,14 @@ window.FINDAR_LOCALES = {
     "photoOpen": "फ़ोटो खोलें",
     "photoClose": "बंद करें",
     "photoPrev": "पिछली फ़ोटो",
-    "photoNext": "अगली फ़ोटो"
+    "photoNext": "अगली फ़ोटो",
+    "consentTitle": "व्यक्तिगत डेटा के प्रसंस्करण की सहमति",
+    "consentPreview": "परीक्षण संस्करण: काल्पनिक विवरण भरें। संचालक की पहचान और अंतिम शर्तें लॉन्च से पहले तय होंगी।",
+    "consentDetails": "सहमति की शर्तें (मसौदा)",
+    "consentText": "प्रस्तावित संचालक: FINDAR एकल उद्यम। उद्देश्य: आवेदन की समीक्षा, उम्मीदवार से संपर्क और परीक्षण का आयोजन। डेटा: नाम, ईमेल, वेल्डिंग प्रक्रियाएँ, गाउजिंग अनुभव, कार्य अनुभव, पिछला नियोक्ता, ड्राइविंग लाइसेंस की स्थिति, प्रतिभागी कोड और चुना गया कार्य (यदि हो)। सहमति उद्देश्य पूरा होने तक मान्य है। WhatsApp खोलने पर संदेश बनाने के लिए डेटा सेवा को भेजा जाता है; सीमा पार प्रसंस्करण संभव है। सार्वजनिक प्रसार का उद्देश्य नहीं है। आगे के चयन के लिए फ़िनिश भागीदार को डेटा देना अलग सहमति पर निर्भर है। संचालक को सूचित करके सहमति वापस ले सकते हैं; आवेदन भेजने के बाद चैट में उत्तर दें। वेबसाइट सर्वर पर आवेदन संग्रहीत नहीं करती।",
+    "consentCheck": "मैंने शर्तें पढ़ ली हैं और आवेदन की समीक्षा के लिए बताए गए डेटा के संग्रह, प्रसंस्करण और WhatsApp से भेजने पर सहमत हूँ।",
+    "consentMessage": "डेटा प्रसंस्करण की सहमति",
+    "consentConfirmed": "पुष्टि की गई",
+    "consentRequired": "आगे बढ़ने के लिए सहमति दें।"
   }
 };

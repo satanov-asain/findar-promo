@@ -91,3 +91,24 @@
 .reg-stamp{box-shadow:inset 0 1px #ffffff26,0 4px 13px #102a461b;background:linear-gradient(155deg,#355578,#172f50 58%,#102540)}
 #registration-code{display:block;font:700 clamp(24px,4vw,32px)/1.1 var(--mono);letter-spacing:.09em;color:#f5cd55;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:360px){#registration-code{font-size:21px;letter-spacing:.05em}}
+
+/* Required, explicit consent in step one; no data is transmitted before final submission. */
+.reg-consent{display:grid;gap:10px;padding:14px;border:1px solid #af914d;border-radius:9px;background:#fff9e9;color:#24394d;min-width:0}
+.reg-consent h5{font-size:17px;line-height:1.3;margin:0;color:#34465a}
+.reg-consent-preview{font-size:13px;line-height:1.5;color:#6a5427}
+.reg-consent-terms{font-size:14px;line-height:1.5}
+.reg-consent-terms summary{font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:7px 0}
+.reg-consent-terms p{padding:7px 0;overflow-wrap:anywhere}
+.reg-consent-check{display:flex;align-items:flex-start;gap:11px;cursor:pointer;font-size:15px;line-height:1.4;font-weight:700;min-height:44px;padding-top:7px}
+.reg-consent-check input{width:22px;height:22px;flex:0 0 22px;margin:1px 0 0;accent-color:#b78a25}
+.reg-consent-status{font-weight:700;margin-bottom:4px}
+.reg-consent-state{margin-bottom:12px;font-size:12px}
+:root[data-final=gold] .reg-consent{background:#10263a;border-color:#af914d;color:#e1ecf5}
+:root[data-final=gold] .reg-consent h5,:root[data-final=gold] .reg-consent-terms summary{color:#f5cd55}
+:root[data-final=gold] .reg-consent-preview{color:#e6cc8e}
+:root[data-final=gold] .reg-consent-check input{accent-color:#f5cd55}
+:root[data-final=gold] .reg-consent-state{color:#f5cd55}
+:root[data-final=gold] .reg-submit:disabled{opacity:.45;cursor:not-allowed}
+:root[data-layout=command] .project-only-brands{display:flex;align-items:center;gap:12px;max-width:440px;margin:0 0 18px}
+:root[data-layout=command] .project-only-brands .partner-brand-tile{min-width:0;flex:1}
+@media(max-width:760px){.reg-consent{padding:12px}.reg-consent-check{font-size:14px}.reg-consent-terms{font-size:13px}:root[data-layout=command] .project-only-brands{margin-bottom:14px}}
