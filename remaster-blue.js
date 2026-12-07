@@ -1101,6 +1101,11 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
   const methods=processes.filter(p=>p.checked).map(p=>p.value).join(', ');
   const result = [[true,'FINDAR - CC MASTERS'],[false,''],[false,w.intro],[false,''],[true,w.code+': '+code],[false,''],[true,w.person],field(w.name,val('fullname')),field(w.email,val('email')),[false,''],[true,w.skills],field(w.methods,methods?'MAG '+methods:''),field(w.years,val('years')),field(w.gouging,choice('gouging')),field(w.license,choice('license')),field(w.employer,val('employer'))];
   if (hasTask()) result.push([false,''],[true,w.task],[true,state.method+' - '+state.joint.toUpperCase()+' - PF'],[false,text(state.joint==='bw'?'jointBw':'jointFw')+' - '+text('stripPosition')]);
+  const booking=window.FINDAR_REQUESTED_SLOT;
+  if(booking&&/^\d{4}-\d{2}-\d{2}$/.test(booking.date)&&['09:00','11:00','14:00'].includes(booking.time)){
+    const labels={ru:'Желаемая дата и время (требует подтверждения)',en:'Requested date and time (subject to confirmation)',kk:'Қалаған күн мен уақыт (растау қажет)',fi:'Toivottu aika (vahvistettava)',de:'Wunschtermin (Bestätigung erforderlich)',uz:'Istalgan sana va vaqt (tasdiqlanishi kerak)',sv:'Önskad tid (kräver bekräftelse)',da:'Ønsket tid (kræver bekræftelse)',nb:'Ønsket tid (krever bekreftelse)',hi:'वांछित तारीख और समय (पुष्टि आवश्यक)'};
+    result.push([false,''],field(labels[document.documentElement.lang]||labels.en,booking.date+' '+booking.time+' UTC+5'));
+  }
   if(consent?.checked&&consentAt)result.push([false,''],[true,text('consentMessage')+': '+text('consentConfirmed')],[false,'Consent version: '+consentVersion],[false,'UTC: '+consentAt]);
   result.push([false,''],[false,w.end]); return result;
  }
@@ -1132,6 +1137,7 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
   review();status.textContent=words().sent;window.location.assign('https://wa.me/77017170111?text='+encodeURIComponent(message()));
  });
  document.addEventListener('findar:languagechange',()=>{processes[0].setCustomValidity('');if(step===2)review()});
+ document.addEventListener('findar:bookingchange',()=>{if(step===2)review()});
  document.querySelector('#task-controls')?.addEventListener('change',()=>{if(step===2)review()});
  window.addEventListener('popstate',()=>{if(step===2)review()});
  document.querySelector('#registration-code').textContent=code;
