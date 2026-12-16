@@ -1,0 +1,24 @@
+/* Optional motion layers. The original layout and controls stay untouched. */
+html[data-motion] .motion-sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:block}
+html[data-motion] .five-cover-route{isolation:isolate}
+html[data-motion] .gold-section-title::before,html[data-motion] .gold-section-title::after{transform-origin:right center}
+html[data-motion] .gold-section-title::after{transform-origin:right center}
+html[data-motion] .motion-heading-run::before{animation:motion-line-left .72s cubic-bezier(.2,.7,.2,1) both}
+html[data-motion] .motion-heading-run::after{animation:motion-line-right .72s cubic-bezier(.2,.7,.2,1) both}
+@keyframes motion-line-left{from{transform:scaleX(0);opacity:.25}to{transform:scaleX(1);opacity:1}}
+@keyframes motion-line-right{from{transform:rotate(180deg) scaleX(0);opacity:.25}to{transform:rotate(180deg) scaleX(1);opacity:1}}
+html[data-motion=arc] .five-cover-route{background:#071725}
+html[data-motion=arc] .motion-arc-halo{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at var(--arc-x,17%) var(--arc-y,76%),#e0ecff36 0%,#69aaff18 8%,transparent 32%);opacity:0}
+html[data-motion=arc] .motion-arc-halo.is-live{animation:arc-halo 4.8s ease-in-out both}
+@keyframes arc-halo{0%,100%{opacity:0}35%,60%{opacity:.72}}
+html[data-motion=cinematic] .five-gallery-track figure{transition:border-color .24s ease,box-shadow .24s ease}
+html[data-motion=cinematic] .five-gallery-track figure img{transition:opacity .28s ease,filter .28s ease}
+html[data-motion=cinematic] .five-gallery-track.motion-gallery-ready figure:not(.motion-current) img{opacity:.76;filter:saturate(.8)}
+html[data-motion=cinematic] .five-gallery-track figure.motion-current{border-color:var(--gold);box-shadow:0 0 0 1px #f5cd5544}
+html[data-motion=cinematic] .five-gallery-track figure:focus-within img,html[data-motion=cinematic] .five-gallery-track figure:hover img{opacity:1;filter:none}
+html[data-motion=cinematic] .five-cover-route::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06152222,transparent 28%,transparent 76%,#06152235);z-index:1;pointer-events:none}
+html[data-motion=cinematic] .command-card::before{transition:opacity .25s ease}
+html[data-motion=cinematic] .command-card:hover::before{opacity:.8}
+html[data-motion] .command-card:focus-visible{outline-offset:3px}
+@media(max-width:760px){html[data-motion=cinematic] .five-gallery-track.motion-gallery-ready figure:not(.motion-current) img{opacity:.66}}
+@media(prefers-reduced-motion:reduce){html[data-motion] .motion-sparks,html[data-motion] .motion-arc-halo{display:none!important}html[data-motion] .motion-heading-run::before,html[data-motion] .motion-heading-run::after{animation:none!important}html[data-motion=cinematic] .five-gallery-track.motion-gallery-ready figure img{opacity:1!important;filter:none!important;transition:none!important}}
